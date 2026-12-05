@@ -6,20 +6,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>Mileage Tracker</title>
+
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#1b2638;--muted:#9eacc0;--line:#344257;--green:#22c55e;--blue:#3b82f6}
+:root{
+  color-scheme:dark;
+  --bg:#101827;
+  --panel:#1b2638;
+  --muted:#9eacc0;
+  --line:#344257;
+  --green:#22c55e;
+  --blue:#3b82f6;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f8fafc;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f8fafc;
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
+}
 main{max-width:560px;margin:auto}
 .top{padding:25px 4px 18px;text-align:center}
 .top h1{margin:0;font-size:27px}
 .date{color:var(--muted);margin-top:7px;font-size:14px}
-.total{font-size:42px;font-weight:750;margin-top:16px;font-variant-numeric:tabular-nums}
+.total{
+  font-size:42px;
+  font-weight:750;
+  margin-top:16px;
+  font-variant-numeric:tabular-nums;
+}
 .sub{color:var(--muted);font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  margin:12px 0;
+}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:14px;padding:17px 8px;font-size:15px;font-weight:750;color:white;min-height:88px}
-.btn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:5px}
+.btn{
+  border:0;
+  border-radius:14px;
+  padding:17px 8px;
+  font-size:15px;
+  font-weight:750;
+  color:white;
+  min-height:88px;
+}
+.btn small{
+  display:block;
+  font-size:12px;
+  font-weight:500;
+  opacity:.85;
+  margin-top:5px;
+}
 .start{background:#15803d}
 .end{background:#1d4ed8}
 .btn:disabled{opacity:.35}
@@ -27,45 +67,249 @@ main{max-width:560px;margin:auto}
 .muted{color:var(--muted)}
 .shift{border-top:1px solid var(--line);padding:13px 0}
 .shift:first-child{border-top:0}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
 .miles{font-weight:700;font-variant-numeric:tabular-nums}
 .small{font-size:12px;color:var(--muted);margin-top:4px}
-button.secondary{background:#29374d;border:1px solid #46566f;color:white;border-radius:10px;padding:10px 12px;font-weight:600}
+button.secondary{
+  background:#29374d;
+  border:1px solid #46566f;
+  color:white;
+  border-radius:10px;
+  padding:10px 12px;
+  font-weight:600;
+}
 button.danger{background:#542c36;border-color:#82404c}
 button:disabled{opacity:.4}
-.tools{display:flex;flex-wrap:wrap;gap:8px}
 .hidden{display:none!important}
-input[type=number],input[type=date],select{
-  width:100%;font-size:16px;padding:13px;border-radius:10px;
-  border:1px solid var(--line);background:#0d1522;color:white;
-  margin:7px 0 14px;min-height:46px
+
+input[type=number],
+input[type=date],
+select{
+  display:block;
+  width:100%;
+  max-width:100%;
+  font-size:16px;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0d1522;
+  color:white;
+  margin:7px 0 14px;
+  min-height:46px;
 }
-label{font-size:13px;color:var(--muted);display:block}
-.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:10}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+label{
+  font-size:13px;
+  color:var(--muted);
+  display:block;
+  text-align:left;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:12px;
+  z-index:10;
+}
+.sheet{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+}
 .sheet h2{margin:0 0 8px}
-.photo{width:100%;max-height:220px;object-fit:contain;background:#0b1220;border-radius:10px;margin:8px 0}
-.full{width:100%;padding:14px;border-radius:12px;border:0;background:var(--green);color:#06210f;font-weight:800;font-size:16px}
+.photo{
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  background:#0b1220;
+  border-radius:10px;
+  margin:8px 0;
+}
+.full{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:0;
+  background:var(--green);
+  color:#06210f;
+  font-weight:800;
+  font-size:16px;
+}
 .notice{font-size:12px;line-height:1.45;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:12px 0}
 .ocr-status{font-size:13px;color:#93c5fd;margin:8px 0;min-height:20px}
-.navbar{display:flex;align-items:center;gap:12px;padding:15px 0 5px;margin-bottom:10px}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px 0 5px;
+  margin-bottom:10px;
+}
 .navbar h2{font-size:22px;margin:0}
-.back{background:#29374d;color:white;border:1px solid #46566f;border-radius:10px;padding:10px 14px;font-weight:700}
+.back{
+  background:#29374d;
+  color:white;
+  border:1px solid #46566f;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+}
 .page{display:none}
 .page.active{display:block}
-.badge{font-size:11px;padding:4px 7px;border-radius:6px;background:#263e36;color:#86efac}
-.badge.active-badge{background:#3b3420;color:#fcd34d}
-.shift-buttons{display:flex;gap:8px;margin-top:12px}
-.shift-buttons button{flex:1}
-.export-block{border-top:1px solid var(--line);padding:14px 0}
-.export-block:first-of-type{border-top:0;padding-top:0}
-.export-title{font-weight:700;margin-bottom:5px}
-.export-help{font-size:12px;color:var(--muted);margin-bottom:8px}
-.export-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.export-controls button{width:100%;min-height:44px}
-.export-controls select,.export-controls input{margin:0}
-.export-button{width:100%;min-height:44px;margin-top:10px}
+
+.home-nav{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.nav-tile{
+  width:100%;
+  min-height:76px;
+  padding:14px 10px;
+  border-radius:13px;
+  border:1px solid #46566f;
+  background:#29374d;
+  color:white;
+  font-size:15px;
+  font-weight:750;
+}
+.nav-tile small{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+  margin-top:5px;
+}
+
+/* SHIFT ARCHIVE */
+
+.archive-year{
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:10px 0;
+  overflow:hidden;
+  background:#152033;
+}
+.archive-year>summary{
+  padding:15px;
+  font-size:18px;
+  font-weight:800;
+  background:#26364d;
+  cursor:pointer;
+  list-style:none;
+}
+.archive-year>summary::-webkit-details-marker,
+.archive-month>summary::-webkit-details-marker,
+.archive-day>summary::-webkit-details-marker{
+  display:none;
+}
+.archive-year>summary::before,
+.archive-month>summary::before,
+.archive-day>summary::before{
+  content:"▸";
+  display:inline-block;
+  margin-right:9px;
+  transition:transform .15s;
+}
+.archive-year[open]>summary::before,
+.archive-month[open]>summary::before,
+.archive-day[open]>summary::before{
+  transform:rotate(90deg);
+}
+.archive-month{
+  margin:8px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.archive-month>summary{
+  padding:12px;
+  font-weight:700;
+  background:#1d2b40;
+  cursor:pointer;
+  list-style:none;
+}
+.archive-day{
+  margin:7px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+}
+.archive-day>summary{
+  padding:11px;
+  background:#0d1829;
+  color:#dbeafe;
+  font-size:14px;
+  font-weight:650;
+  cursor:pointer;
+  list-style:none;
+}
+.archive-day-content{padding:0 12px 8px}
+.archive-record{
+  border-top:1px solid var(--line);
+  padding:13px 0;
+}
+.archive-record:first-child{border-top:0}
+.record-delete{margin-top:10px}
+
+/* CSV EXPORTS */
+
+.export-panel{
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+}
+.export-block{
+  border-top:1px solid var(--line);
+  padding:17px 0;
+}
+.export-block:first-child{border-top:0;padding-top:0}
+.export-title{font-weight:750;margin-bottom:5px}
+.export-help{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.4;
+  margin-bottom:12px;
+}
+.export-field{
+  width:100%;
+  max-width:340px;
+  margin:0 auto;
+}
+.export-field input,
+.export-field select{
+  width:100%;
+  margin:7px 0 12px;
+}
+.export-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  width:100%;
+  max-width:340px;
+  margin:0 auto;
+}
+.export-controls>div{min-width:0}
+.export-button{
+  display:block;
+  width:100%;
+  max-width:340px;
+  min-height:46px;
+  margin:4px auto 0;
+}
 </style>
 </head>
 
@@ -76,141 +320,175 @@ label{font-size:13px;color:var(--muted);display:block}
 <section id="homePage" class="page active">
 
 <header class="top">
-<h1>Mileage Tracker</h1>
-<div class="date" id="today"></div>
-<div class="total" id="todayTotal">0.0</div>
-<div class="sub">BUSINESS MILES TODAY</div>
+  <h1>Mileage Tracker</h1>
+  <div class="date" id="today"></div>
+  <div class="total" id="todayTotal">0.0</div>
+  <div class="sub">BUSINESS MILES TODAY</div>
 </header>
 
 <section class="card">
-<div class="actions">
-<button class="btn start" id="startBtn">
-▶ START SHIFT
-<small>Record starting odometer</small>
-</button>
+  <div class="actions">
+    <button class="btn start" id="startBtn">
+      ▶ START SHIFT
+      <small>Record starting odometer</small>
+    </button>
 
-<button class="btn end" id="endBtn" disabled>
-■ END SHIFT
-<small>Record ending odometer</small>
-</button>
-</div>
+    <button class="btn end" id="endBtn" disabled>
+      ■ END SHIFT
+      <small>Record ending odometer</small>
+    </button>
+  </div>
 
-<div class="small" id="status" style="text-align:center;margin-top:12px">
-No shift in progress
-</div>
+  <div class="small" id="status" style="text-align:center;margin-top:12px">
+    No shift in progress
+  </div>
 </section>
 
 <section class="card">
-<div class="row">
-<div class="section">Today's shifts</div>
-<div class="muted" id="shiftCount"></div>
-</div>
-<div id="todayShifts" class="empty">No completed shifts yet.</div>
+  <div class="section">Today's shifts</div>
+  <div id="todayShifts" class="empty">No completed shifts yet.</div>
 </section>
 
 <section class="card">
-<div class="section">Mileage records</div>
-<button class="secondary" id="historyBtn">
-View all shifts & CSV exports
-</button>
+  <div class="section">Records and exports</div>
+
+  <div class="home-nav">
+    <button class="nav-tile" id="shiftsBtn">
+      Shifts
+      <small>Find and delete records</small>
+    </button>
+
+    <button class="nav-tile" id="exportsBtn">
+      CSV Exports
+      <small>Daily, weekly, monthly, yearly</small>
+    </button>
+  </div>
 </section>
 
 <p class="notice">
-Automatic OCR reads the odometer from your photo. Always verify the reading before saving.
-Your records and odometer photos are stored in this browser on this iPhone, not automatically uploaded.
+  Automatic OCR reads the odometer from your photo. Always verify the reading before saving.
+  Your records and odometer photos are stored in this browser on this iPhone, not automatically uploaded.
 </p>
 
 </section>
 
-<!-- HISTORY PAGE -->
-<section id="historyPage" class="page">
+<!-- SHIFTS PAGE -->
+<section id="shiftsPage" class="page">
 
-<div class="navbar">
-<button class="back" id="backBtn">← Back</button>
-<h2>All shifts</h2>
-</div>
+  <div class="navbar">
+    <button class="back" id="shiftsBackBtn">← Home</button>
+    <h2>Shifts</h2>
+  </div>
 
-<section class="card">
-<div class="row">
-<div class="section">Mileage records</div>
-<div class="muted" id="historyCount"></div>
-</div>
-<div id="historyList"></div>
-</section>
+  <section class="card">
+    <div class="row">
+      <div class="section">Shift archive</div>
+      <div class="muted" id="historyCount"></div>
+    </div>
 
-<section class="card">
+    <p class="notice">
+      Records are grouped by year, month, and day. Open a date to find an individual shift.
+    </p>
 
-<div class="section">Export mileage CSV</div>
-
-<!-- DAILY -->
-<div class="export-block">
-<div class="export-title">Daily CSV</div>
-<div class="export-help">Export completed shifts from one specific date.</div>
-
-<label for="dailyDate">Select day</label>
-<input id="dailyDate" type="date">
-
-<button class="secondary export-button" id="dailyExport">
-Export daily CSV
-</button>
-</div>
-
-<!-- WEEKLY -->
-<div class="export-block">
-<div class="export-title">Weekly CSV</div>
-<div class="export-help">
-Select any date in the week. The export covers Monday through Sunday.
-</div>
-
-<label for="weeklyDate">Select a date in the week</label>
-<input id="weeklyDate" type="date">
-
-<button class="secondary export-button" id="weeklyExport">
-Export weekly CSV
-</button>
-</div>
-
-<!-- MONTHLY -->
-<div class="export-block">
-<div class="export-title">Monthly CSV</div>
-<div class="export-help">Choose the month and year to export.</div>
-
-<div class="export-controls">
-<div>
-<label for="monthSelect">Month</label>
-<select id="monthSelect"></select>
-</div>
-
-<div>
-<label for="monthYearSelect">Year</label>
-<select id="monthYearSelect"></select>
-</div>
-</div>
-
-<button class="secondary export-button" id="monthlyExport">
-Export monthly CSV
-</button>
-</div>
-
-<!-- YEARLY -->
-<div class="export-block">
-<div class="export-title">Yearly CSV</div>
-<div class="export-help">Choose the year to export.</div>
-
-<label for="yearSelect">Year</label>
-<select id="yearSelect"></select>
-
-<button class="secondary export-button" id="yearlyExport">
-Export yearly CSV
-</button>
-</div>
-
-<p class="notice">
-CSV files contain one row per completed shift, including the date, start/end times,
-odometer readings, and business miles. Open the downloaded CSV in Numbers or Excel.
-</p>
+    <div id="historyList"></div>
+  </section>
 
 </section>
+
+<!-- CSV EXPORT PAGE -->
+<section id="exportsPage" class="page">
+
+  <div class="navbar">
+    <button class="back" id="exportsBackBtn">← Home</button>
+    <h2>CSV Exports</h2>
+  </div>
+
+  <section class="card">
+    <div class="export-panel">
+
+      <!-- DAILY -->
+      <div class="export-block">
+        <div class="export-title">Daily CSV</div>
+        <div class="export-help">
+          Export completed shifts from one specific date.
+        </div>
+
+        <div class="export-field">
+          <label for="dailyDate">Select day</label>
+          <input id="dailyDate" type="date">
+        </div>
+
+        <button class="secondary export-button" id="dailyExport">
+          Export daily CSV
+        </button>
+      </div>
+
+      <!-- WEEKLY -->
+      <div class="export-block">
+        <div class="export-title">Weekly CSV</div>
+        <div class="export-help">
+          Select any date in the week. The export covers Monday through Sunday.
+        </div>
+
+        <div class="export-field">
+          <label for="weeklyDate">Select a date in the week</label>
+          <input id="weeklyDate" type="date">
+        </div>
+
+        <button class="secondary export-button" id="weeklyExport">
+          Export weekly CSV
+        </button>
+      </div>
+
+      <!-- MONTHLY -->
+      <div class="export-block">
+        <div class="export-title">Monthly CSV</div>
+        <div class="export-help">
+          Choose the month and year to export.
+        </div>
+
+        <div class="export-controls">
+          <div>
+            <label for="monthSelect">Month</label>
+            <select id="monthSelect"></select>
+          </div>
+
+          <div>
+            <label for="monthYearSelect">Year</label>
+            <select id="monthYearSelect"></select>
+          </div>
+        </div>
+
+        <button class="secondary export-button" id="monthlyExport">
+          Export monthly CSV
+        </button>
+      </div>
+
+      <!-- YEARLY -->
+      <div class="export-block">
+        <div class="export-title">Yearly CSV</div>
+        <div class="export-help">
+          Choose the year to export.
+        </div>
+
+        <div class="export-field">
+          <label for="yearSelect">Year</label>
+          <select id="yearSelect"></select>
+        </div>
+
+        <button class="secondary export-button" id="yearlyExport">
+          Export yearly CSV
+        </button>
+      </div>
+
+    </div>
+
+    <p class="notice">
+      CSV files contain one row per completed shift, including the date, start/end times,
+      odometer readings, and business miles. Open the downloaded CSV in Numbers or Excel.
+    </p>
+  </section>
+
 </section>
 
 </main>
@@ -219,36 +497,36 @@ odometer readings, and business miles. Open the downloaded CSV in Numbers or Exc
 
 <!-- CAPTURE MODAL -->
 <div id="modal" class="modal hidden">
-<div class="sheet">
+  <div class="sheet">
 
-<h2 id="modalTitle">Record odometer</h2>
-<div class="muted" id="modalHelp">Take a clear photo of the odometer.</div>
+    <h2 id="modalTitle">Record odometer</h2>
+    <div class="muted" id="modalHelp">Take a clear photo of the odometer.</div>
 
-<img id="preview" class="photo hidden" alt="Odometer photo preview">
+    <img id="preview" class="photo hidden" alt="Odometer photo preview">
 
-<div class="ocr-status" id="ocrStatus">Waiting for photo...</div>
+    <div class="ocr-status" id="ocrStatus">Waiting for photo...</div>
 
-<div class="tools">
-<button class="secondary" id="retakeBtn">Take photo</button>
-<button class="secondary" id="readBtn">Read photo again</button>
-</div>
+    <div class="tools">
+      <button class="secondary" id="retakeBtn">Take photo</button>
+      <button class="secondary" id="readBtn">Read photo again</button>
+    </div>
 
-<div style="height:12px"></div>
+    <div style="height:12px"></div>
 
-<label for="odo">Odometer reading (miles)</label>
-<input id="odo" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Example: 125834">
+    <label for="odo">Odometer reading (miles)</label>
+    <input id="odo" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Example: 125834">
 
-<button class="secondary" id="cancelBtn">Cancel</button>
+    <button class="secondary" id="cancelBtn">Cancel</button>
 
-<div style="height:12px"></div>
+    <div style="height:12px"></div>
 
-<button class="full" id="saveBtn">Save reading</button>
+    <button class="full" id="saveBtn">Save reading</button>
 
-<p class="notice">
-OCR can make mistakes. Check the detected number against the photo before saving.
-</p>
+    <p class="notice">
+      OCR can make mistakes. Check the detected number against the photo before saving.
+    </p>
 
-</div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -353,12 +631,16 @@ function esc(value){
 /* NAVIGATION */
 
 function showPage(name){
-  $('homePage').classList.remove('active');
-  $('historyPage').classList.remove('active');
 
-  if(name === 'history'){
-    $('historyPage').classList.add('active');
+  $('homePage').classList.remove('active');
+  $('shiftsPage').classList.remove('active');
+  $('exportsPage').classList.remove('active');
+
+  if(name==='shifts'){
+    $('shiftsPage').classList.add('active');
     renderHistory();
+  }else if(name==='exports'){
+    $('exportsPage').classList.add('active');
   }else{
     $('homePage').classList.add('active');
   }
@@ -366,8 +648,10 @@ function showPage(name){
   window.scrollTo(0,0);
 }
 
-$('historyBtn').onclick = ()=>showPage('history');
-$('backBtn').onclick = ()=>showPage('home');
+$('shiftsBtn').onclick = ()=>showPage('shifts');
+$('exportsBtn').onclick = ()=>showPage('exports');
+$('shiftsBackBtn').onclick = ()=>showPage('home');
+$('exportsBackBtn').onclick = ()=>showPage('home');
 
 /* REFRESH */
 
@@ -403,7 +687,6 @@ async function refresh(){
   );
 
   $('todayTotal').textContent = fmt(total);
-  $('shiftCount').textContent = `${shifts.length} completed`;
 
   $('todayShifts').innerHTML = shifts.length
     ? shifts.map(r=>`
@@ -419,12 +702,12 @@ async function refresh(){
     `).join('')
     : '<div class="empty">No completed shifts yet.</div>';
 
-  if($('historyPage').classList.contains('active')){
+  if($('shiftsPage').classList.contains('active')){
     renderHistory();
   }
 }
 
-/* HISTORY */
+/* ORGANIZED SHIFT ARCHIVE */
 
 function renderHistory(){
 
@@ -440,41 +723,117 @@ function renderHistory(){
     return;
   }
 
-  $('historyList').innerHTML = sorted.map(r=>{
+  const years = new Map();
 
-    const complete = r.status==='complete';
+  sorted.forEach(record=>{
+
+    const date = new Date(record.startTime);
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+
+    if(!years.has(year))years.set(year,new Map());
+
+    const months = years.get(year);
+
+    if(!months.has(month))months.set(month,new Map());
+
+    const days = months.get(month);
+
+    if(!days.has(day))days.set(day,[]);
+
+    days.get(day).push(record);
+  });
+
+  const yearHTML = [...years.entries()].map(([year,months],yearIndex)=>{
+
+    const monthHTML = [...months.entries()].map(([month,days],monthIndex)=>{
+
+      const monthName = new Date(year,month,1).toLocaleDateString(undefined,{
+        month:'long'
+      });
+
+      const dayHTML = [...days.entries()].map(([day,dayRecords],dayIndex)=>{
+
+        const date = new Date(year,month,day);
+        const dateLabel = date.toLocaleDateString(undefined,{
+          weekday:'short',
+          month:'short',
+          day:'numeric'
+        });
+
+        const recordHTML = dayRecords.map(record=>{
+
+          const complete = record.status==='complete';
+          const miles = complete
+            ? Number(record.endOdo)-Number(record.startOdo)
+            : null;
+
+          return `
+            <div class="archive-record">
+
+              <div class="row">
+                <strong>
+                  ${time(record.startTime)}
+                  ${complete ? ' – '+time(record.endTime) : ''}
+                </strong>
+
+                ${complete
+                  ? `<span class="miles">${fmt(miles)} mi</span>`
+                  : '<span class="badge active-badge">ACTIVE</span>'
+                }
+              </div>
+
+              <div class="small">
+                Starting odometer: ${fmt(record.startOdo)}
+              </div>
+
+              ${complete ? `
+                <div class="small">
+                  Ending odometer: ${fmt(record.endOdo)}
+                </div>
+              ` : ''}
+
+              <button
+                class="secondary danger record-delete"
+                data-action="delete"
+                data-id="${esc(record.id)}">
+                Delete this shift
+              </button>
+
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <details class="archive-day" ${yearIndex===0&&monthIndex===0&&dayIndex===0?'open':''}>
+            <summary>
+              ${esc(dateLabel)} · ${dayRecords.length} shift${dayRecords.length===1?'':'s'}
+            </summary>
+            <div class="archive-day-content">
+              ${recordHTML}
+            </div>
+          </details>
+        `;
+      }).join('');
+
+      return `
+        <details class="archive-month" ${yearIndex===0&&monthIndex===0?'open':''}>
+          <summary>${esc(monthName)} · ${[...days.values()].reduce((n,d)=>n+d.length,0)} shifts</summary>
+          ${dayHTML}
+        </details>
+      `;
+    }).join('');
 
     return `
-      <div class="shift">
-
-        <div class="row">
-          <strong>${esc(new Date(r.startTime).toLocaleDateString())}</strong>
-
-          ${complete
-            ? `<span class="miles">${fmt(r.endOdo-r.startOdo)} mi</span>`
-            : '<span class="badge active-badge">ACTIVE</span>'
-          }
-        </div>
-
-        <div class="small">
-          ${time(r.startTime)}
-          ${complete ? ' – '+time(r.endTime) : ' · Not ended'}
-        </div>
-
-        <div class="small">
-          Odometer ${fmt(r.startOdo)}
-          ${complete ? ' → '+fmt(r.endOdo) : ''}
-        </div>
-
-        <div class="shift-buttons">
-          <button class="secondary danger" data-action="delete" data-id="${esc(r.id)}">
-            Delete
-          </button>
-        </div>
-
-      </div>
+      <details class="archive-year" ${yearIndex===0?'open':''}>
+        <summary>${year}</summary>
+        ${monthHTML}
+      </details>
     `;
   }).join('');
+
+  $('historyList').innerHTML = yearHTML;
 }
 
 /* DELETE */
@@ -1012,7 +1371,6 @@ $('saveBtn').onclick = async()=>{
   }
 
 })();
-
 </script>
 </body>
 </html>

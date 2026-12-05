@@ -6,48 +6,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>Mileage Tracker</title>
-
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#101827;
-  --panel:#1b2638;
-  --muted:#9eacc0;
-  --line:#344257;
-  --green:#22c55e;
-  --blue:#3b82f6;
-}
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2638;--muted:#9eacc0;--line:#344257;--green:#22c55e;--blue:#3b82f6}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:#f8fafc;
-  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
-}
+body{margin:0;background:var(--bg);color:#f8fafc;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
 main{max-width:560px;margin:auto}
 .top{padding:25px 4px 18px;text-align:center}
 .top h1{margin:0;font-size:27px}
 .date{color:var(--muted);margin-top:7px;font-size:14px}
 .total{font-size:42px;font-weight:750;margin-top:16px;font-variant-numeric:tabular-nums}
 .sub{color:var(--muted);font-size:13px}
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:16px;
-  margin:12px 0;
-}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{
-  border:0;
-  border-radius:14px;
-  padding:17px 8px;
-  font-size:15px;
-  font-weight:750;
-  color:white;
-  min-height:88px;
-}
+.btn{border:0;border-radius:14px;padding:17px 8px;font-size:15px;font-weight:750;color:white;min-height:88px}
 .btn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:5px}
 .start{background:#15803d}
 .end{background:#1d4ed8}
@@ -59,93 +30,42 @@ main{max-width:560px;margin:auto}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .miles{font-weight:700;font-variant-numeric:tabular-nums}
 .small{font-size:12px;color:var(--muted);margin-top:4px}
-button.secondary{
-  background:#29374d;
-  border:1px solid #46566f;
-  color:white;
-  border-radius:10px;
-  padding:10px 12px;
-  font-weight:600;
-}
+button.secondary{background:#29374d;border:1px solid #46566f;color:white;border-radius:10px;padding:10px 12px;font-weight:600}
 button.danger{background:#542c36;border-color:#82404c}
 button:disabled{opacity:.4}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .hidden{display:none!important}
-input[type=number],input[type=datetime-local]{
-  width:100%;
-  font-size:17px;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:#0d1522;
-  color:white;
-  margin:7px 0 14px;
+input[type=number],input[type=date],select{
+  width:100%;font-size:16px;padding:13px;border-radius:10px;
+  border:1px solid var(--line);background:#0d1522;color:white;
+  margin:7px 0 14px;min-height:46px
 }
-label{font-size:13px;color:var(--muted)}
-.modal{
-  position:fixed;
-  inset:0;
-  background:#000b;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  padding:12px;
-  z-index:10;
-}
-.sheet{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:20px;
-  width:100%;
-  max-width:520px;
-  max-height:90vh;
-  overflow:auto;
-}
+label{font-size:13px;color:var(--muted);display:block}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:10}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
 .sheet h2{margin:0 0 8px}
-.photo{
-  width:100%;
-  max-height:220px;
-  object-fit:contain;
-  background:#0b1220;
-  border-radius:10px;
-  margin:8px 0;
-}
-.full{
-  width:100%;
-  padding:14px;
-  border-radius:12px;
-  border:0;
-  background:var(--green);
-  color:#06210f;
-  font-weight:800;
-  font-size:16px;
-}
+.photo{width:100%;max-height:220px;object-fit:contain;background:#0b1220;border-radius:10px;margin:8px 0}
+.full{width:100%;padding:14px;border-radius:12px;border:0;background:var(--green);color:#06210f;font-weight:800;font-size:16px}
 .notice{font-size:12px;line-height:1.45;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:12px 0}
 .ocr-status{font-size:13px;color:#93c5fd;margin:8px 0;min-height:20px}
 .navbar{display:flex;align-items:center;gap:12px;padding:15px 0 5px;margin-bottom:10px}
 .navbar h2{font-size:22px;margin:0}
-.back{
-  background:#29374d;
-  color:white;
-  border:1px solid #46566f;
-  border-radius:10px;
-  padding:10px 14px;
-  font-weight:700;
-}
+.back{background:#29374d;color:white;border:1px solid #46566f;border-radius:10px;padding:10px 14px;font-weight:700}
 .page{display:none}
 .page.active{display:block}
-.badge{
-  font-size:11px;
-  padding:4px 7px;
-  border-radius:6px;
-  background:#263e36;
-  color:#86efac;
-}
+.badge{font-size:11px;padding:4px 7px;border-radius:6px;background:#263e36;color:#86efac}
 .badge.active-badge{background:#3b3420;color:#fcd34d}
 .shift-buttons{display:flex;gap:8px;margin-top:12px}
 .shift-buttons button{flex:1}
+.export-block{border-top:1px solid var(--line);padding:14px 0}
+.export-block:first-of-type{border-top:0;padding-top:0}
+.export-title{font-weight:700;margin-bottom:5px}
+.export-help{font-size:12px;color:var(--muted);margin-bottom:8px}
+.export-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.export-controls button{width:100%;min-height:44px}
+.export-controls select,.export-controls input{margin:0}
+.export-button{width:100%;min-height:44px;margin-top:10px}
 </style>
 </head>
 
@@ -168,11 +88,13 @@ label{font-size:13px;color:var(--muted)}
 ▶ START SHIFT
 <small>Record starting odometer</small>
 </button>
+
 <button class="btn end" id="endBtn" disabled>
 ■ END SHIFT
 <small>Record ending odometer</small>
 </button>
 </div>
+
 <div class="small" id="status" style="text-align:center;margin-top:12px">
 No shift in progress
 </div>
@@ -187,24 +109,17 @@ No shift in progress
 </section>
 
 <section class="card">
-<div class="section">Records & backup</div>
-<div class="tools">
-<button class="secondary" id="historyBtn">View all shifts</button>
-<button class="secondary" id="csvBtn">Export CSV</button>
-<button class="secondary" id="backupBtn">Backup data</button>
-<button class="secondary" id="restoreBtn">Restore backup</button>
-</div>
-<input id="restoreFile" type="file" accept="application/json" class="hidden">
-<p class="notice">
-Your records and odometer photos are stored in this browser on this iPhone.
-They are not automatically uploaded or backed up. Use Backup data regularly.
-</p>
+<div class="section">Mileage records</div>
+<button class="secondary" id="historyBtn">
+View all shifts & CSV exports
+</button>
 </section>
 
 <p class="notice">
-Automatic OCR reads the odometer from your photo. Always verify the reading
-before saving. Keep your original odometer photos as supporting evidence.
+Automatic OCR reads the odometer from your photo. Always verify the reading before saving.
+Your records and odometer photos are stored in this browser on this iPhone, not automatically uploaded.
 </p>
+
 </section>
 
 <!-- HISTORY PAGE -->
@@ -224,13 +139,78 @@ before saving. Keep your original odometer photos as supporting evidence.
 </section>
 
 <section class="card">
-<div class="section">Export and backup</div>
-<div class="tools">
-<button class="secondary" id="historyCsvBtn">Export CSV</button>
-<button class="secondary" id="historyBackupBtn">Backup data</button>
-</div>
-</section>
 
+<div class="section">Export mileage CSV</div>
+
+<!-- DAILY -->
+<div class="export-block">
+<div class="export-title">Daily CSV</div>
+<div class="export-help">Export completed shifts from one specific date.</div>
+
+<label for="dailyDate">Select day</label>
+<input id="dailyDate" type="date">
+
+<button class="secondary export-button" id="dailyExport">
+Export daily CSV
+</button>
+</div>
+
+<!-- WEEKLY -->
+<div class="export-block">
+<div class="export-title">Weekly CSV</div>
+<div class="export-help">
+Select any date in the week. The export covers Monday through Sunday.
+</div>
+
+<label for="weeklyDate">Select a date in the week</label>
+<input id="weeklyDate" type="date">
+
+<button class="secondary export-button" id="weeklyExport">
+Export weekly CSV
+</button>
+</div>
+
+<!-- MONTHLY -->
+<div class="export-block">
+<div class="export-title">Monthly CSV</div>
+<div class="export-help">Choose the month and year to export.</div>
+
+<div class="export-controls">
+<div>
+<label for="monthSelect">Month</label>
+<select id="monthSelect"></select>
+</div>
+
+<div>
+<label for="monthYearSelect">Year</label>
+<select id="monthYearSelect"></select>
+</div>
+</div>
+
+<button class="secondary export-button" id="monthlyExport">
+Export monthly CSV
+</button>
+</div>
+
+<!-- YEARLY -->
+<div class="export-block">
+<div class="export-title">Yearly CSV</div>
+<div class="export-help">Choose the year to export.</div>
+
+<label for="yearSelect">Year</label>
+<select id="yearSelect"></select>
+
+<button class="secondary export-button" id="yearlyExport">
+Export yearly CSV
+</button>
+</div>
+
+<p class="notice">
+CSV files contain one row per completed shift, including the date, start/end times,
+odometer readings, and business miles. Open the downloaded CSV in Numbers or Excel.
+</p>
+
+</section>
 </section>
 
 </main>
@@ -264,42 +244,8 @@ before saving. Keep your original odometer photos as supporting evidence.
 
 <button class="full" id="saveBtn">Save reading</button>
 
-<p class="notice">OCR can make mistakes. Check the detected number against the photo before saving.</p>
-
-</div>
-</div>
-
-<!-- EDIT MODAL -->
-<div id="editModal" class="modal hidden">
-<div class="sheet">
-
-<h2>Edit shift</h2>
-<p class="muted">Change the recorded mileage or shift times.</p>
-
-<label for="editStartTime">Starting date and time</label>
-<input id="editStartTime" type="datetime-local">
-
-<label for="editStartOdo">Starting odometer</label>
-<input id="editStartOdo" type="number" min="0" step="0.1" inputmode="decimal">
-
-<div id="editEndFields">
-
-<label for="editEndTime">Ending date and time</label>
-<input id="editEndTime" type="datetime-local">
-
-<label for="editEndOdo">Ending odometer</label>
-<input id="editEndOdo" type="number" min="0" step="0.1" inputmode="decimal">
-
-</div>
-
-<button class="full" id="saveEditBtn">Save changes</button>
-
-<div style="height:10px"></div>
-
-<button class="secondary" id="cancelEditBtn" style="width:100%">Cancel</button>
-
 <p class="notice">
-Original odometer photos are preserved when editing a shift.
+OCR can make mistakes. Check the detected number against the photo before saving.
 </p>
 
 </div>
@@ -318,7 +264,6 @@ let records = [];
 let active = null;
 let pendingType = null;
 let pendingPhoto = null;
-let editingId = null;
 let ocrBusy = false;
 let previewURL = null;
 
@@ -395,14 +340,6 @@ function time(timestamp){
   });
 }
 
-function dateTime(timestamp){
-  return new Date(timestamp).toLocaleDateString([],{
-    month:'short',
-    day:'numeric',
-    year:'numeric'
-  })+' '+time(timestamp);
-}
-
 function esc(value){
   return String(value).replace(/[&<>"']/g,c=>({
     '&':'&amp;',
@@ -413,22 +350,9 @@ function esc(value){
   }[c]));
 }
 
-function toLocalInput(timestamp){
-  const d = new Date(timestamp);
-  const offset = d.getTimezoneOffset();
-
-  return new Date(d.getTime()-offset*60000)
-    .toISOString().slice(0,16);
-}
-
-function fromLocalInput(value){
-  return new Date(value).getTime();
-}
-
 /* NAVIGATION */
 
 function showPage(name){
-
   $('homePage').classList.remove('active');
   $('historyPage').classList.remove('active');
 
@@ -543,8 +467,9 @@ function renderHistory(){
         </div>
 
         <div class="shift-buttons">
-          <button class="secondary" data-action="edit" data-id="${esc(r.id)}">Edit</button>
-          <button class="secondary danger" data-action="delete" data-id="${esc(r.id)}">Delete</button>
+          <button class="secondary danger" data-action="delete" data-id="${esc(r.id)}">
+            Delete
+          </button>
         </div>
 
       </div>
@@ -552,25 +477,17 @@ function renderHistory(){
   }).join('');
 }
 
-/* HISTORY BUTTON ACTIONS */
+/* DELETE */
 
 $('historyList').addEventListener('click',async e=>{
 
   const button = e.target.closest('button[data-action]');
   if(!button)return;
 
-  const id = button.dataset.id;
-
-  if(button.dataset.action==='edit'){
-    editShift(id);
-  }
-
   if(button.dataset.action==='delete'){
-    await removeShift(id);
+    await removeShift(button.dataset.id);
   }
 });
-
-/* DELETE */
 
 async function removeShift(id){
 
@@ -592,103 +509,225 @@ async function removeShift(id){
   }
 }
 
-/* EDIT */
+/* EXPORT DATE SETUP */
 
-function editShift(id){
+function setDefaultExportDates(){
 
-  const r = records.find(x=>x.id===id);
-  if(!r)return;
+  const today = dayKey(Date.now());
 
-  editingId = id;
+  $('dailyDate').value = today;
+  $('weeklyDate').value = today;
 
-  $('editStartTime').value = toLocalInput(r.startTime);
-  $('editStartOdo').value = r.startOdo;
+  const now = new Date();
+  const currentYear = now.getFullYear();
 
-  const complete = r.status==='complete';
+  $('monthSelect').innerHTML = Array.from(
+    {length:12},
+    (_,i)=>`<option value="${i+1}">${new Date(2000,i,1).toLocaleDateString(undefined,{month:'long'})}</option>`
+  ).join('');
 
-  $('editEndFields').classList.toggle('hidden',!complete);
+  const years = Array.from(
+    {length:Math.max(5,currentYear-2019+2)},
+    (_,i)=>currentYear+1-i
+  );
 
-  if(complete){
-    $('editEndTime').value = toLocalInput(r.endTime);
-    $('editEndOdo').value = r.endOdo;
-  }
+  const yearOptions = years.map(
+    y=>`<option value="${y}">${y}</option>`
+  ).join('');
 
-  $('editModal').classList.remove('hidden');
+  $('monthYearSelect').innerHTML = yearOptions;
+  $('yearSelect').innerHTML = yearOptions;
+
+  $('monthSelect').value = String(now.getMonth()+1);
+  $('monthYearSelect').value = String(currentYear);
+  $('yearSelect').value = String(currentYear);
 }
 
-$('cancelEditBtn').onclick = ()=>{
-  $('editModal').classList.add('hidden');
-  editingId = null;
-};
+/* DATE RANGES */
 
-$('saveEditBtn').onclick = async()=>{
+function startOfLocalDay(date){
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  ).getTime();
+}
 
-  const r = records.find(x=>x.id===editingId);
-  if(!r)return;
+function selectedDayRange(value){
 
-  const startTime = fromLocalInput($('editStartTime').value);
-  const startOdo = Number($('editStartOdo').value);
+  if(!value)return null;
 
-  if(!Number.isFinite(startTime) ||
-     !Number.isFinite(startOdo) ||
-     startOdo<0){
-    alert('Enter a valid starting date, time and odometer.');
+  const parts = value.split('-').map(Number);
+
+  if(parts.length!==3 || parts.some(n=>!Number.isFinite(n))){
+    return null;
+  }
+
+  const start = new Date(parts[0],parts[1]-1,parts[2]);
+
+  if(dayKey(start.getTime())!==value){
+    return null;
+  }
+
+  return {
+    start:startOfLocalDay(start),
+    end:startOfLocalDay(
+      new Date(parts[0],parts[1]-1,parts[2]+1)
+    )
+  };
+}
+
+function getExportRange(type){
+
+  if(type==='daily'){
+    return selectedDayRange($('dailyDate').value);
+  }
+
+  if(type==='weekly'){
+
+    const range = selectedDayRange($('weeklyDate').value);
+    if(!range)return null;
+
+    const date = new Date(range.start);
+    const weekday = (date.getDay()+6)%7;
+
+    const start = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate()-weekday
+    );
+
+    return {
+      start:startOfLocalDay(start),
+      end:startOfLocalDay(
+        new Date(
+          start.getFullYear(),
+          start.getMonth(),
+          start.getDate()+7
+        )
+      )
+    };
+  }
+
+  if(type==='monthly'){
+
+    const year = Number($('monthYearSelect').value);
+    const month = Number($('monthSelect').value);
+
+    if(!year || month<1 || month>12)return null;
+
+    return {
+      start:new Date(year,month-1,1).getTime(),
+      end:new Date(year,month,1).getTime()
+    };
+  }
+
+  if(type==='yearly'){
+
+    const year = Number($('yearSelect').value);
+    if(!year)return null;
+
+    return {
+      start:new Date(year,0,1).getTime(),
+      end:new Date(year+1,0,1).getTime()
+    };
+  }
+
+  return null;
+}
+
+/* CSV EXPORT */
+
+function csvCell(value){
+  return '"'+String(value??'').replace(/"/g,'""')+'"';
+}
+
+function download(blob,name){
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = name;
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+async function exportCSV(type){
+
+  const range = getExportRange(type);
+
+  if(!range){
+    alert('Please select a valid date or period.');
     return;
   }
 
-  if(r.status==='complete'){
+  const done = records.filter(r=>
+    r.status==='complete' &&
+    r.startTime>=range.start &&
+    r.startTime<range.end
+  ).sort((a,b)=>a.startTime-b.startTime);
 
-    const endTime = fromLocalInput($('editEndTime').value);
-    const endOdo = Number($('editEndOdo').value);
-
-    if(!Number.isFinite(endTime) ||
-       !Number.isFinite(endOdo) ||
-       endOdo<0){
-      alert('Enter a valid ending date, time and odometer.');
-      return;
-    }
-
-    if(endTime<startTime){
-      alert('Ending time cannot be before starting time.');
-      return;
-    }
-
-    if(endOdo<startOdo){
-      alert('Ending odometer cannot be lower than starting odometer.');
-      return;
-    }
-
-    r.endTime = endTime;
-    r.endOdo = endOdo;
+  if(!done.length){
+    alert('There are no completed shifts in the selected period.');
+    return;
   }
 
-  if(r.status==='active'){
-    if(active && active.id!==r.id){
-      alert('Another shift is already active.');
+  const rows = [
+    [
+      'Date',
+      'Start time',
+      'End time',
+      'Start odometer',
+      'End odometer',
+      'Business miles'
+    ],
+    ...done.map(r=>[
+      dayKey(r.startTime),
+      new Date(r.startTime).toLocaleTimeString(),
+      new Date(r.endTime).toLocaleTimeString(),
+      r.startOdo,
+      r.endOdo,
+      (Number(r.endOdo)-Number(r.startOdo)).toFixed(1)
+    ])
+  ];
+
+  const csv = '\uFEFF'+rows
+    .map(row=>row.map(csvCell).join(','))
+    .join('\r\n');
+
+  const file = new File(
+    [csv],
+    `mileage-${type}-${dayKey(range.start)}.csv`,
+    {type:'text/csv;charset=utf-8'}
+  );
+
+  if(navigator.share && navigator.canShare &&
+     navigator.canShare({files:[file]})){
+
+    try{
+      await navigator.share({
+        files:[file],
+        title:`${type} mileage CSV`,
+        text:'Mileage Tracker export'
+      });
       return;
-    }
-    if(startTime>Date.now()){
-      alert('Starting time cannot be in the future.');
-      return;
+    }catch(error){
+      if(error.name==='AbortError')return;
     }
   }
 
-  r.startTime = startTime;
-  r.startOdo = startOdo;
+  download(file,file.name);
+}
 
-  try{
-    await putRecord(r);
-
-    $('editModal').classList.add('hidden');
-    editingId = null;
-
-    await refresh();
-
-  }catch(error){
-    console.error(error);
-    alert('Could not save changes.');
-  }
-};
+$('dailyExport').onclick = ()=>exportCSV('daily');
+$('weeklyExport').onclick = ()=>exportCSV('weekly');
+$('monthlyExport').onclick = ()=>exportCSV('monthly');
+$('yearlyExport').onclick = ()=>exportCSV('yearly');
 
 /* CAMERA */
 
@@ -724,6 +763,7 @@ $('camera').onchange = async e=>{
   $('ocrStatus').textContent = 'Preparing photo...';
 
   try{
+
     pendingPhoto = await resizeImage(file);
 
     if(previewURL){
@@ -753,6 +793,7 @@ function resizeImage(file){
     img.onload = ()=>{
 
       const max = 1800;
+
       const scale = Math.min(
         1,
         max/Math.max(img.width,img.height)
@@ -948,217 +989,6 @@ $('saveBtn').onclick = async()=>{
   }
 };
 
-/* CSV EXPORT */
-
-function csvCell(value){
-  return '"'+String(value??'').replace(/"/g,'""')+'"';
-}
-
-async function exportCSV(){
-
-  const done = records.filter(r=>r.status==='complete')
-    .sort((a,b)=>a.startTime-b.startTime);
-
-  if(!done.length){
-    alert('There are no completed shifts to export.');
-    return;
-  }
-
-  const rows = [
-    [
-      'Date',
-      'Start time',
-      'End time',
-      'Start odometer',
-      'End odometer',
-      'Business miles'
-    ],
-    ...done.map(r=>[
-      dayKey(r.startTime),
-      new Date(r.startTime).toLocaleTimeString(),
-      new Date(r.endTime).toLocaleTimeString(),
-      r.startOdo,
-      r.endOdo,
-      (Number(r.endOdo)-Number(r.startOdo)).toFixed(1)
-    ])
-  ];
-
-  const csv = '\uFEFF'+rows
-    .map(row=>row.map(csvCell).join(','))
-    .join('\r\n');
-
-  const file = new File(
-    [csv],
-    'mileage-records.csv',
-    {type:'text/csv;charset=utf-8'}
-  );
-
-  if(navigator.share && navigator.canShare &&
-     navigator.canShare({files:[file]})){
-
-    try{
-      await navigator.share({
-        files:[file],
-        title:'Mileage records',
-        text:'Mileage Tracker CSV export'
-      });
-      return;
-    }catch(error){
-      if(error.name==='AbortError')return;
-    }
-  }
-
-  download(file,'mileage-records.csv');
-}
-
-$('csvBtn').onclick = exportCSV;
-$('historyCsvBtn').onclick = exportCSV;
-
-/* DOWNLOAD */
-
-function download(blob,name){
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-
-  a.href = url;
-  a.download = name;
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
-}
-
-/* BACKUP WITH PHOTOS */
-
-async function blobToDataURL(blob){
-
-  if(!blob)return null;
-
-  return new Promise((resolve,reject)=>{
-
-    const reader = new FileReader();
-
-    reader.onload = ()=>resolve(reader.result);
-    reader.onerror = ()=>reject(reader.error);
-
-    reader.readAsDataURL(blob);
-  });
-}
-
-async function dataURLToBlob(dataURL){
-
-  if(!dataURL)return null;
-
-  const response = await fetch(dataURL);
-  return response.blob();
-}
-
-async function backupData(){
-
-  try{
-
-    const data = await allRecords();
-
-    const exportRecords = [];
-
-    for(const r of data){
-
-      const copy = {...r};
-
-      if(r.startPhoto){
-        copy.startPhoto = await blobToDataURL(r.startPhoto);
-      }
-
-      if(r.endPhoto){
-        copy.endPhoto = await blobToDataURL(r.endPhoto);
-      }
-
-      exportRecords.push(copy);
-    }
-
-    const backup = {
-      app:'Mileage Tracker',
-      version:1,
-      records:exportRecords
-    };
-
-    const blob = new Blob(
-      [JSON.stringify(backup)],
-      {type:'application/json'}
-    );
-
-    download(blob,'mileage-backup.json');
-
-  }catch(error){
-    console.error(error);
-    alert('Could not create backup.');
-  }
-}
-
-$('backupBtn').onclick = backupData;
-$('historyBackupBtn').onclick = backupData;
-
-/* RESTORE BACKUP */
-
-$('restoreBtn').onclick = ()=>$('restoreFile').click();
-
-$('restoreFile').onchange = async e=>{
-
-  const file = e.target.files[0];
-  if(!file)return;
-
-  try{
-
-    const data = JSON.parse(await file.text());
-
-    if(!Array.isArray(data.records)){
-      throw new Error('Invalid backup');
-    }
-
-    if(!confirm(
-      `Import ${data.records.length} records? Existing records with the same IDs will be replaced.`
-    )){
-      return;
-    }
-
-    for(const item of data.records){
-
-      const r = {...item};
-
-      if(typeof r.startPhoto==='string'){
-        r.startPhoto = await dataURLToBlob(r.startPhoto);
-      }
-
-      if(typeof r.endPhoto==='string'){
-        r.endPhoto = await dataURLToBlob(r.endPhoto);
-      }
-
-      if(!r.id || !r.status){
-        continue;
-      }
-
-      await putRecord(r);
-    }
-
-    await refresh();
-
-    alert('Backup imported successfully.');
-
-  }catch(error){
-
-    console.error(error);
-    alert('That backup file could not be read.');
-
-  }finally{
-
-    e.target.value = '';
-
-  }
-};
-
 /* START APPLICATION */
 
 (async()=>{
@@ -1166,6 +996,9 @@ $('restoreFile').onchange = async e=>{
   try{
 
     db = await openDB();
+
+    setDefaultExportDates();
+
     await refresh();
 
   }catch(error){

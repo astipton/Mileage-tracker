@@ -1182,7 +1182,198 @@ function resizeImage(file){
   });
 }
 
-/* OCR */
+
+/* GREEN DIGITAL ODOMETER OCR */
+
+function loadImage(blob){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+    const url = URL.createObjectURL(blob);
+
+    img.onload = ()=>{
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+
+    img.onerror = ()=>{
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not load image'));
+    };
+
+    img.src = url;
+  });
+}
+
+/* Create enhanced images for OCR */
+
+async function makeOcrVariants(blob){
+
+  const img = await loadImage(blob);
+
+  const scale = Math.min(
+    2,
+    3000 / Math.max(img.width,img.height)
+  );
+
+  const width = Math.max(1,Math.round(img.width*scale));
+  const height = Math.max(1,Math.round(img.height*scale));
+
+  const source = document.createElement('canvas');
+  source.width = width;
+  source.height = height;
+
+  const sourceCtx = source.getContext('2d',{willReadFrequently:true});
+
+  sourceCtx.drawImage(img,0,0,width,height);
+
+  const imageData = sourceCtx.getImageData(0,0,width,height);
+  const pixels = imageData.data;
+
+  const greenCanvas = document.createElement('canvas');
+  const contrastCanvas = document.createElement('canvas');
+  const grayCanvas = document.createElement('canvas');
+
+  [greenCanvas,contrastCanvas,grayCanvas].forEach(canvas=>{
+    canvas.width = width;
+    canvas.height = height;
+  });
+
+  const greenCtx = greenCanvas.getContext('2d');
+  const contrastCtx = contrastCanvas.getContext('2d');
+  const grayCtx = grayCanvas.getContext('2d');
+
+  const greenData = greenCtx.createImageData(width,height);
+  const contrastData = contrastCtx.createImageData(width,height);
+  const grayData = grayCtx.createImageData(width,height);
+
+  for(let i=0;i<pixels.length;i+=4){
+
+    const r = pixels[i];
+    const g = pixels[i+1];
+    const b = pixels[i+2];
+
+    /* Green pixel detection */
+
+    const strongestOther = Math.max(r,b);
+    const greenDifference = g-strongestOther;
+
+    const isGreen =
+      g>45 &&
+      greenDifference>20 &&
+      g>r*1.12 &&
+      g>b*1.08;
+
+    /* Green extraction */
+
+    const greenValue = isGreen
+      ? 255
+      : 0;
+
+    greenData.data[i] = greenValue;
+    greenData.data[i+1] = greenValue;
+    greenData.data[i+2] = greenValue;
+    greenData.data[i+3] = 255;
+
+    /* Enhanced green channel */
+
+    let enhanced = Math.max(0,Math.min(255,(g-35)*1.8));
+
+    contrastData.data[i] = enhanced;
+    contrastData.data[i+1] = enhanced;
+    contrastData.data[i+2] = enhanced;
+    contrastData.data[i+3] = 255;
+
+    /* Original grayscale fallback */
+
+    const gray = Math.round(
+      r*0.299 + g*0.587 + b*0.114
+    );
+
+    grayData.data[i] = gray;
+    grayData.data[i+1] = gray;
+    grayData.data[i+2] = gray;
+    grayData.data[i+3] = 255;
+  }
+
+  greenCtx.putImageData(greenData,0,0);
+  contrastCtx.putImageData(contrastData,0,0);
+  grayCtx.putImageData(grayData,0,0);
+
+  /* Convert canvases into images */
+
+  function canvasBlob(canvas){
+    return new Promise(resolve=>{
+      canvas.toBlob(resolve,'image/png');
+    });
+  }
+
+  const variants = [
+    await canvasBlob(greenCanvas),
+    await canvasBlob(contrastCanvas),
+    await canvasBlob(grayCanvas)
+  ];
+
+  return variants.filter(Boolean);
+}
+
+/* Extract likely odometer numbers */
+
+function extractOdometerNumbers(text){
+
+  const lines = String(text||'').split(/\n/);
+  const numbers = [];
+
+  for(const line of lines){
+
+    const matches = line.match(/\d[\d, ]*\d|\d+/g)||[];
+
+    for(const match of matches){
+
+      const digits = match.replace(/[,\s]/g,'');
+
+      if(!/^\d+$/.test(digits))continue;
+
+      const value = Number(digits);
+
+      if(
+        digits.length>=4 &&
+        digits.length<=8 &&
+        Number.isSafeInteger(value)
+      ){
+        numbers.push(value);
+      }
+    }
+  }
+
+  return numbers;
+}
+
+/* Run OCR on each enhanced image */
+
+async function scanOdometerImage(image,index,total){
+
+  const result = await Tesseract.recognize(
+    image,
+    'eng',
+    {
+      logger:m=>{
+        if(m.status==='recognizing text'){
+          $('ocrStatus').textContent =
+            `Scanning display ${index}/${total}... ${Math.round((m.progress||0)*100)}%`;
+        }
+      },
+      tessedit_char_whitelist:'0123456789, ',
+      tessedit_pageseg_mode:'11'
+    }
+  );
+
+  return {
+    numbers:extractOdometerNumbers(result.data.text),
+    confidence:Number(result.data.confidence)||0
+  };
+}
+
+/* Main OCR function */
 
 async function runOCR(){
 
@@ -1196,47 +1387,95 @@ async function runOCR(){
 
   ocrBusy = true;
   $('readBtn').disabled = true;
-  $('ocrStatus').textContent = 'Scanning odometer...';
+  $('saveBtn').disabled = true;
 
   try{
 
-    const result = await Tesseract.recognize(
-      pendingPhoto,
-      'eng',
-      {
-        logger:m=>{
-          if(m.status==='recognizing text'){
-            $('ocrStatus').textContent =
-              `Reading photo... ${Math.round((m.progress||0)*100)}%`;
-          }
+    $('ocrStatus').textContent =
+      'Enhancing green odometer display...';
+
+    const variants = await makeOcrVariants(pendingPhoto);
+
+    if(!variants.length){
+      throw new Error('Could not prepare OCR images');
+    }
+
+    const results = [];
+
+    for(let i=0;i<variants.length;i++){
+
+      const result = await scanOdometerImage(
+        variants[i],
+        i+1,
+        variants.length
+      );
+
+      results.push(result);
+    }
+
+    /* Count agreement between scans */
+
+    const scores = new Map();
+
+    results.forEach((result,index)=>{
+
+      result.numbers.forEach(number=>{
+
+        const digits = String(number).length;
+
+        let score = 1;
+
+        /* Favor typical vehicle odometer lengths */
+
+        if(digits>=5 && digits<=7){
+          score += 2;
         }
-      }
-    );
 
-    const text = result.data.text||'';
-    const matches = text.match(/\d[\d,]*(?:\.\d+)?/g)||[];
+        /* Favor higher confidence scans */
 
-    const candidates = matches
-      .map(s=>s.replace(/,/g,''))
-      .map(Number)
-      .filter(n=>Number.isFinite(n)&&n>=0);
+        score += result.confidence/100;
 
-    candidates.sort((a,b)=>{
-      const digits=n=>String(Math.floor(n)).length;
-      return digits(b)-digits(a);
+        /* Favor green extraction and green channel */
+
+        if(index===0)score+=0.5;
+        if(index===1)score+=0.3;
+
+        scores.set(
+          number,
+          (scores.get(number)||0)+score
+        );
+      });
     });
 
-    if(candidates.length){
+    if(scores.size){
 
-      $('odo').value = candidates[0];
+      const ranked = [...scores.entries()]
+        .sort((a,b)=>b[1]-a[1]);
 
-      $('ocrStatus').textContent =
-        `Reading detected: ${fmt(candidates[0])} miles. Please verify it.`;
+      const best = ranked[0][0];
+
+      const agreement = results.filter(r=>
+        r.numbers.includes(best)
+      ).length;
+
+      $('odo').value = best;
+
+      if(agreement>=2){
+
+        $('ocrStatus').textContent =
+          `Detected ${fmt(best)} miles. Multiple scans agree. Please verify.`;
+
+      }else{
+
+        $('ocrStatus').textContent =
+          `Possible reading: ${fmt(best)} miles. Scans disagree, so verify carefully.`;
+
+      }
 
     }else{
 
       $('ocrStatus').textContent =
-        'Could not identify a reading. Enter it manually.';
+        'No clear odometer reading found. Enter the number manually.';
 
     }
 
@@ -1250,9 +1489,13 @@ async function runOCR(){
   }finally{
 
     ocrBusy = false;
+
     $('readBtn').disabled = false;
 
+    $('saveBtn').disabled = false;
+
   }
+
 }
 
 $('readBtn').onclick = runOCR;

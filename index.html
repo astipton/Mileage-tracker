@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>Mileage Tracker</title>
-
 <style>
 :root{
   color-scheme:dark;
@@ -86,7 +84,6 @@ button.secondary{
 button.danger{background:#542c36;border-color:#82404c}
 button:disabled{opacity:.4}
 .hidden{display:none!important}
-
 input[type=number],
 input[type=date],
 select{
@@ -150,7 +147,20 @@ label{
 .notice{font-size:12px;line-height:1.45;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:12px 0}
 .ocr-status{font-size:13px;color:#93c5fd;margin:8px 0;min-height:20px}
-
+.roi-label{
+  font-size:12px;
+  color:#93c5fd;
+  margin-top:10px;
+}
+.roi-preview{
+  width:100%;
+  max-height:180px;
+  object-fit:contain;
+  background:#080e18;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:6px 0;
+}
 .navbar{
   display:flex;
   align-items:center;
@@ -169,7 +179,6 @@ label{
 }
 .page{display:none}
 .page.active{display:block}
-
 .home-nav{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -193,9 +202,7 @@ label{
   font-weight:500;
   margin-top:5px;
 }
-
 /* SHIFT ARCHIVE */
-
 .archive-year{
   border:1px solid var(--line);
   border-radius:12px;
@@ -264,9 +271,7 @@ label{
 }
 .archive-record:first-child{border-top:0}
 .record-delete{margin-top:10px}
-
 /* CSV EXPORTS */
-
 .export-panel{
   width:100%;
   max-width:420px;
@@ -312,231 +317,176 @@ label{
 }
 </style>
 </head>
-
 <body>
 <main>
-
 <!-- HOME PAGE -->
 <section id="homePage" class="page active">
-
 <header class="top">
   <h1>Mileage Tracker</h1>
   <div class="date" id="today"></div>
   <div class="total" id="todayTotal">0.0</div>
   <div class="sub">BUSINESS MILES TODAY</div>
 </header>
-
 <section class="card">
   <div class="actions">
     <button class="btn start" id="startBtn">
       ▶ START SHIFT
       <small>Record starting odometer</small>
     </button>
-
     <button class="btn end" id="endBtn" disabled>
       ■ END SHIFT
       <small>Record ending odometer</small>
     </button>
   </div>
-
   <div class="small" id="status" style="text-align:center;margin-top:12px">
     No shift in progress
   </div>
 </section>
-
 <section class="card">
   <div class="section">Today's shifts</div>
   <div id="todayShifts" class="empty">No completed shifts yet.</div>
 </section>
-
 <section class="card">
   <div class="section">Records and exports</div>
-
   <div class="home-nav">
     <button class="nav-tile" id="shiftsBtn">
       Shifts
       <small>Find and delete records</small>
     </button>
-
     <button class="nav-tile" id="exportsBtn">
       CSV Exports
       <small>Daily, weekly, monthly, yearly</small>
     </button>
   </div>
 </section>
-
 <p class="notice">
   Automatic OCR reads the odometer from your photo. Always verify the reading before saving.
   Your records and odometer photos are stored in this browser on this iPhone, not automatically uploaded.
 </p>
-
 </section>
-
 <!-- SHIFTS PAGE -->
 <section id="shiftsPage" class="page">
-
   <div class="navbar">
     <button class="back" id="shiftsBackBtn">← Home</button>
     <h2>Shifts</h2>
   </div>
-
   <section class="card">
     <div class="row">
       <div class="section">Shift archive</div>
       <div class="muted" id="historyCount"></div>
     </div>
-
     <p class="notice">
       Records are grouped by year, month, and day. Open a date to find an individual shift.
     </p>
-
     <div id="historyList"></div>
   </section>
-
 </section>
-
 <!-- CSV EXPORT PAGE -->
 <section id="exportsPage" class="page">
-
   <div class="navbar">
     <button class="back" id="exportsBackBtn">← Home</button>
     <h2>CSV Exports</h2>
   </div>
-
   <section class="card">
     <div class="export-panel">
-
-      <!-- DAILY -->
       <div class="export-block">
         <div class="export-title">Daily CSV</div>
         <div class="export-help">
           Export completed shifts from one specific date.
         </div>
-
         <div class="export-field">
           <label for="dailyDate">Select day</label>
           <input id="dailyDate" type="date">
         </div>
-
         <button class="secondary export-button" id="dailyExport">
           Export daily CSV
         </button>
       </div>
-
-      <!-- WEEKLY -->
       <div class="export-block">
         <div class="export-title">Weekly CSV</div>
         <div class="export-help">
           Select any date in the week. The export covers Monday through Sunday.
         </div>
-
         <div class="export-field">
           <label for="weeklyDate">Select a date in the week</label>
           <input id="weeklyDate" type="date">
         </div>
-
         <button class="secondary export-button" id="weeklyExport">
           Export weekly CSV
         </button>
       </div>
-
-      <!-- MONTHLY -->
       <div class="export-block">
         <div class="export-title">Monthly CSV</div>
         <div class="export-help">
           Choose the month and year to export.
         </div>
-
         <div class="export-controls">
           <div>
             <label for="monthSelect">Month</label>
             <select id="monthSelect"></select>
           </div>
-
           <div>
             <label for="monthYearSelect">Year</label>
             <select id="monthYearSelect"></select>
           </div>
         </div>
-
         <button class="secondary export-button" id="monthlyExport">
           Export monthly CSV
         </button>
       </div>
-
-      <!-- YEARLY -->
       <div class="export-block">
         <div class="export-title">Yearly CSV</div>
         <div class="export-help">
           Choose the year to export.
         </div>
-
         <div class="export-field">
           <label for="yearSelect">Year</label>
           <select id="yearSelect"></select>
         </div>
-
         <button class="secondary export-button" id="yearlyExport">
           Export yearly CSV
         </button>
       </div>
-
     </div>
-
     <p class="notice">
       CSV files contain one row per completed shift, including the date, start/end times,
       odometer readings, and business miles. Open the downloaded CSV in Numbers or Excel.
     </p>
   </section>
-
 </section>
-
 </main>
-
 <input id="camera" type="file" accept="image/*" capture="environment" class="hidden">
-
 <!-- CAPTURE MODAL -->
 <div id="modal" class="modal hidden">
   <div class="sheet">
-
     <h2 id="modalTitle">Record odometer</h2>
     <div class="muted" id="modalHelp">Take a clear photo of the odometer.</div>
-
     <img id="preview" class="photo hidden" alt="Odometer photo preview">
-
+    <div id="roiLabel" class="roi-label hidden">
+      Detected odometer area:
+    </div>
+    <img id="roiPreview" class="roi-preview hidden" alt="Detected odometer area">
     <div class="ocr-status" id="ocrStatus">Waiting for photo...</div>
-
     <div class="tools">
       <button class="secondary" id="retakeBtn">Take photo</button>
       <button class="secondary" id="readBtn">Read photo again</button>
     </div>
-
     <div style="height:12px"></div>
-
     <label for="odo">Odometer reading (miles)</label>
     <input id="odo" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Example: 125834">
-
     <button class="secondary" id="cancelBtn">Cancel</button>
-
     <div style="height:12px"></div>
-
     <button class="full" id="saveBtn">Save reading</button>
-
     <p class="notice">
       OCR can make mistakes. Check the detected number against the photo before saving.
     </p>
-
   </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
 <script>
 'use strict';
-
 const DB_NAME = 'mileage-tracker-v1';
 const STORE = 'records';
-
 let db = null;
 let records = [];
 let active = null;
@@ -544,26 +494,21 @@ let pendingType = null;
 let pendingPhoto = null;
 let ocrBusy = false;
 let previewURL = null;
-
+let roiPreviewURL = null;
 const $ = id => document.getElementById(id);
-
 /* DATABASE */
-
 function openDB(){
   return new Promise((resolve,reject)=>{
     const req = indexedDB.open(DB_NAME,1);
-
     req.onupgradeneeded = ()=>{
       if(!req.result.objectStoreNames.contains(STORE)){
         req.result.createObjectStore(STORE,{keyPath:'id'});
       }
     };
-
     req.onsuccess = ()=>resolve(req.result);
     req.onerror = ()=>reject(req.error);
   });
 }
-
 function allRecords(){
   return new Promise((resolve,reject)=>{
     const req = db.transaction(STORE).objectStore(STORE).getAll();
@@ -571,53 +516,43 @@ function allRecords(){
     req.onerror = ()=>reject(req.error);
   });
 }
-
 function putRecord(item){
   return new Promise((resolve,reject)=>{
     const req = db.transaction(STORE,'readwrite')
       .objectStore(STORE).put(item);
-
     req.onsuccess = ()=>resolve();
     req.onerror = ()=>reject(req.error);
   });
 }
-
 function deleteRecord(id){
   return new Promise((resolve,reject)=>{
     const req = db.transaction(STORE,'readwrite')
       .objectStore(STORE).delete(id);
-
     req.onsuccess = ()=>resolve();
     req.onerror = ()=>reject(req.error);
   });
 }
-
 /* FORMATTING */
-
 function dayKey(timestamp){
   const d = new Date(timestamp);
-
   return [
     d.getFullYear(),
     String(d.getMonth()+1).padStart(2,'0'),
     String(d.getDate()).padStart(2,'0')
   ].join('-');
 }
-
 function fmt(n){
   return Number(n).toLocaleString(undefined,{
     minimumFractionDigits:1,
     maximumFractionDigits:1
   });
 }
-
 function time(timestamp){
   return new Date(timestamp).toLocaleTimeString([],{
     hour:'numeric',
     minute:'2-digit'
   });
 }
-
 function esc(value){
   return String(value).replace(/[&<>"']/g,c=>({
     '&':'&amp;',
@@ -627,15 +562,11 @@ function esc(value){
     "'":'&#39;'
   }[c]));
 }
-
 /* NAVIGATION */
-
 function showPage(name){
-
   $('homePage').classList.remove('active');
   $('shiftsPage').classList.remove('active');
   $('exportsPage').classList.remove('active');
-
   if(name==='shifts'){
     $('shiftsPage').classList.add('active');
     renderHistory();
@@ -644,50 +575,36 @@ function showPage(name){
   }else{
     $('homePage').classList.add('active');
   }
-
   window.scrollTo(0,0);
 }
-
 $('shiftsBtn').onclick = ()=>showPage('shifts');
 $('exportsBtn').onclick = ()=>showPage('exports');
 $('shiftsBackBtn').onclick = ()=>showPage('home');
 $('exportsBackBtn').onclick = ()=>showPage('home');
-
 /* REFRESH */
-
 async function refresh(){
-
   records = await allRecords();
-
   active = records.find(r=>r.status==='active') || null;
-
   $('today').textContent = new Date().toLocaleDateString(undefined,{
     weekday:'long',
     month:'long',
     day:'numeric',
     year:'numeric'
   });
-
   $('startBtn').disabled = !!active;
   $('endBtn').disabled = !active;
-
   $('status').textContent = active
     ? `Shift started at ${time(active.startTime)} · Starting odometer ${fmt(active.startOdo)}`
     : 'No shift in progress';
-
   const today = dayKey(Date.now());
-
   const shifts = records.filter(r=>
     r.status==='complete' &&
     dayKey(r.startTime)===today
   ).sort((a,b)=>a.startTime-b.startTime);
-
   const total = shifts.reduce(
     (sum,r)=>sum+(Number(r.endOdo)-Number(r.startOdo)),0
   );
-
   $('todayTotal').textContent = fmt(total);
-
   $('todayShifts').innerHTML = shifts.length
     ? shifts.map(r=>`
       <div class="shift">
@@ -701,110 +618,80 @@ async function refresh(){
       </div>
     `).join('')
     : '<div class="empty">No completed shifts yet.</div>';
-
   if($('shiftsPage').classList.contains('active')){
     renderHistory();
   }
 }
-
 /* ORGANIZED SHIFT ARCHIVE */
-
 function renderHistory(){
-
   const sorted = records.slice().sort(
     (a,b)=>b.startTime-a.startTime
   );
-
   $('historyCount').textContent = `${sorted.length} records`;
-
   if(!sorted.length){
     $('historyList').innerHTML =
       '<div class="empty">No shifts recorded yet.</div>';
     return;
   }
-
   const years = new Map();
-
   sorted.forEach(record=>{
-
     const date = new Date(record.startTime);
     const year = date.getFullYear();
     const month = date.getMonth();
     const day = date.getDate();
-
     if(!years.has(year))years.set(year,new Map());
-
     const months = years.get(year);
-
     if(!months.has(month))months.set(month,new Map());
-
     const days = months.get(month);
-
     if(!days.has(day))days.set(day,[]);
-
     days.get(day).push(record);
   });
-
   const yearHTML = [...years.entries()].map(([year,months],yearIndex)=>{
-
     const monthHTML = [...months.entries()].map(([month,days],monthIndex)=>{
-
       const monthName = new Date(year,month,1).toLocaleDateString(undefined,{
         month:'long'
       });
-
       const dayHTML = [...days.entries()].map(([day,dayRecords],dayIndex)=>{
-
         const date = new Date(year,month,day);
         const dateLabel = date.toLocaleDateString(undefined,{
           weekday:'short',
           month:'short',
           day:'numeric'
         });
-
         const recordHTML = dayRecords.map(record=>{
-
           const complete = record.status==='complete';
           const miles = complete
             ? Number(record.endOdo)-Number(record.startOdo)
             : null;
-
           return `
             <div class="archive-record">
-
               <div class="row">
                 <strong>
                   ${time(record.startTime)}
                   ${complete ? ' – '+time(record.endTime) : ''}
                 </strong>
-
                 ${complete
                   ? `<span class="miles">${fmt(miles)} mi</span>`
                   : '<span class="badge active-badge">ACTIVE</span>'
                 }
               </div>
-
               <div class="small">
                 Starting odometer: ${fmt(record.startOdo)}
               </div>
-
               ${complete ? `
                 <div class="small">
                   Ending odometer: ${fmt(record.endOdo)}
                 </div>
               ` : ''}
-
               <button
                 class="secondary danger record-delete"
                 data-action="delete"
                 data-id="${esc(record.id)}">
                 Delete this shift
               </button>
-
             </div>
           `;
         }).join('');
-
         return `
           <details class="archive-day" ${yearIndex===0&&monthIndex===0&&dayIndex===0?'open':''}>
             <summary>
@@ -816,7 +703,6 @@ function renderHistory(){
           </details>
         `;
       }).join('');
-
       return `
         <details class="archive-month" ${yearIndex===0&&monthIndex===0?'open':''}>
           <summary>${esc(monthName)} · ${[...days.values()].reduce((n,d)=>n+d.length,0)} shifts</summary>
@@ -824,7 +710,6 @@ function renderHistory(){
         </details>
       `;
     }).join('');
-
     return `
       <details class="archive-year" ${yearIndex===0?'open':''}>
         <summary>${year}</summary>
@@ -832,33 +717,23 @@ function renderHistory(){
       </details>
     `;
   }).join('');
-
   $('historyList').innerHTML = yearHTML;
 }
-
 /* DELETE */
-
 $('historyList').addEventListener('click',async e=>{
-
   const button = e.target.closest('button[data-action]');
   if(!button)return;
-
   if(button.dataset.action==='delete'){
     await removeShift(button.dataset.id);
   }
 });
-
 async function removeShift(id){
-
   const record = records.find(r=>r.id===id);
   if(!record)return;
-
   const message = record.status==='active'
     ? 'Delete this active shift? You will need to start a new shift.'
     : 'Delete this completed shift permanently? This cannot be undone.';
-
   if(!confirm(message))return;
-
   try{
     await deleteRecord(id);
     await refresh();
@@ -867,43 +742,31 @@ async function removeShift(id){
     alert('Could not delete this shift.');
   }
 }
-
 /* EXPORT DATE SETUP */
-
 function setDefaultExportDates(){
-
   const today = dayKey(Date.now());
-
   $('dailyDate').value = today;
   $('weeklyDate').value = today;
-
   const now = new Date();
   const currentYear = now.getFullYear();
-
   $('monthSelect').innerHTML = Array.from(
     {length:12},
     (_,i)=>`<option value="${i+1}">${new Date(2000,i,1).toLocaleDateString(undefined,{month:'long'})}</option>`
   ).join('');
-
   const years = Array.from(
     {length:Math.max(5,currentYear-2019+2)},
     (_,i)=>currentYear+1-i
   );
-
   const yearOptions = years.map(
     y=>`<option value="${y}">${y}</option>`
   ).join('');
-
   $('monthYearSelect').innerHTML = yearOptions;
   $('yearSelect').innerHTML = yearOptions;
-
   $('monthSelect').value = String(now.getMonth()+1);
   $('monthYearSelect').value = String(currentYear);
   $('yearSelect').value = String(currentYear);
 }
-
 /* DATE RANGES */
-
 function startOfLocalDay(date){
   return new Date(
     date.getFullYear(),
@@ -911,23 +774,16 @@ function startOfLocalDay(date){
     date.getDate()
   ).getTime();
 }
-
 function selectedDayRange(value){
-
   if(!value)return null;
-
   const parts = value.split('-').map(Number);
-
   if(parts.length!==3 || parts.some(n=>!Number.isFinite(n))){
     return null;
   }
-
   const start = new Date(parts[0],parts[1]-1,parts[2]);
-
   if(dayKey(start.getTime())!==value){
     return null;
   }
-
   return {
     start:startOfLocalDay(start),
     end:startOfLocalDay(
@@ -935,27 +791,20 @@ function selectedDayRange(value){
     )
   };
 }
-
 function getExportRange(type){
-
   if(type==='daily'){
     return selectedDayRange($('dailyDate').value);
   }
-
   if(type==='weekly'){
-
     const range = selectedDayRange($('weeklyDate').value);
     if(!range)return null;
-
     const date = new Date(range.start);
     const weekday = (date.getDay()+6)%7;
-
     const start = new Date(
       date.getFullYear(),
       date.getMonth(),
       date.getDate()-weekday
     );
-
     return {
       start:startOfLocalDay(start),
       end:startOfLocalDay(
@@ -967,75 +816,54 @@ function getExportRange(type){
       )
     };
   }
-
   if(type==='monthly'){
-
     const year = Number($('monthYearSelect').value);
     const month = Number($('monthSelect').value);
-
     if(!year || month<1 || month>12)return null;
-
     return {
       start:new Date(year,month-1,1).getTime(),
       end:new Date(year,month,1).getTime()
     };
   }
-
   if(type==='yearly'){
-
     const year = Number($('yearSelect').value);
     if(!year)return null;
-
     return {
       start:new Date(year,0,1).getTime(),
       end:new Date(year+1,0,1).getTime()
     };
   }
-
   return null;
 }
-
 /* CSV EXPORT */
-
 function csvCell(value){
   return '"'+String(value??'').replace(/"/g,'""')+'"';
 }
-
 function download(blob,name){
-
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-
   a.href = url;
   a.download = name;
-
   document.body.appendChild(a);
   a.click();
   a.remove();
-
   setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-
 async function exportCSV(type){
-
   const range = getExportRange(type);
-
   if(!range){
     alert('Please select a valid date or period.');
     return;
   }
-
   const done = records.filter(r=>
     r.status==='complete' &&
     r.startTime>=range.start &&
     r.startTime<range.end
   ).sort((a,b)=>a.startTime-b.startTime);
-
   if(!done.length){
     alert('There are no completed shifts in the selected period.');
     return;
   }
-
   const rows = [
     [
       'Date',
@@ -1054,20 +882,16 @@ async function exportCSV(type){
       (Number(r.endOdo)-Number(r.startOdo)).toFixed(1)
     ])
   ];
-
   const csv = '\uFEFF'+rows
     .map(row=>row.map(csvCell).join(','))
     .join('\r\n');
-
   const file = new File(
     [csv],
     `mileage-${type}-${dayKey(range.start)}.csv`,
     {type:'text/csv;charset=utf-8'}
   );
-
   if(navigator.share && navigator.canShare &&
      navigator.canShare({files:[file]})){
-
     try{
       await navigator.share({
         files:[file],
@@ -1079,481 +903,746 @@ async function exportCSV(type){
       if(error.name==='AbortError')return;
     }
   }
-
   download(file,file.name);
 }
-
 $('dailyExport').onclick = ()=>exportCSV('daily');
 $('weeklyExport').onclick = ()=>exportCSV('weekly');
 $('monthlyExport').onclick = ()=>exportCSV('monthly');
 $('yearlyExport').onclick = ()=>exportCSV('yearly');
-
 /* CAMERA */
-
 function openCapture(type){
-
   pendingType = type;
   pendingPhoto = null;
-
   $('odo').value = '';
   $('ocrStatus').textContent = 'Waiting for photo...';
   $('preview').classList.add('hidden');
-
+  $('roiPreview').classList.add('hidden');
+  $('roiLabel').classList.add('hidden');
   $('modalTitle').textContent =
     type==='start' ? 'Start shift' : 'End shift';
-
   $('modalHelp').textContent =
     'Take a clear photo showing your vehicle odometer.';
-
   $('modal').classList.remove('hidden');
-
   $('camera').value = '';
   $('camera').click();
 }
-
 $('startBtn').onclick = ()=>openCapture('start');
 $('endBtn').onclick = ()=>openCapture('end');
-
 $('camera').onchange = async e=>{
-
   const file = e.target.files[0];
   if(!file)return;
-
   $('ocrStatus').textContent = 'Preparing photo...';
-
   try{
-
     pendingPhoto = await resizeImage(file);
-
     if(previewURL){
       URL.revokeObjectURL(previewURL);
     }
-
     previewURL = URL.createObjectURL(pendingPhoto);
-
     $('preview').src = previewURL;
     $('preview').classList.remove('hidden');
-
     await runOCR();
-
   }catch(error){
     console.error(error);
     $('ocrStatus').textContent = 'Could not process photo. Try again.';
   }
 };
-
 function resizeImage(file){
-
   return new Promise(resolve=>{
-
     const img = new Image();
     const url = URL.createObjectURL(file);
-
     img.onload = ()=>{
-
       const max = 1800;
-
       const scale = Math.min(
         1,
         max/Math.max(img.width,img.height)
       );
-
       const canvas = document.createElement('canvas');
-
       canvas.width = Math.round(img.width*scale);
       canvas.height = Math.round(img.height*scale);
-
       canvas.getContext('2d').drawImage(
         img,0,0,canvas.width,canvas.height
       );
-
       canvas.toBlob(blob=>{
         URL.revokeObjectURL(url);
         resolve(blob||file);
       },'image/jpeg',0.9);
     };
-
     img.onerror = ()=>{
       URL.revokeObjectURL(url);
       resolve(file);
     };
-
     img.src = url;
   });
 }
-
-
-/* GREEN DIGITAL ODOMETER OCR */
-
+/* MULTI-STAGE ODOMETER OCR */
 function loadImage(blob){
   return new Promise((resolve,reject)=>{
     const img = new Image();
     const url = URL.createObjectURL(blob);
-
     img.onload = ()=>{
       URL.revokeObjectURL(url);
       resolve(img);
     };
-
     img.onerror = ()=>{
       URL.revokeObjectURL(url);
       reject(new Error('Could not load image'));
     };
-
     img.src = url;
   });
 }
-
-/* Create enhanced images for OCR */
-
-async function makeOcrVariants(blob){
-
+function canvasBlob(canvas){
+  return new Promise(resolve=>{
+    canvas.toBlob(resolve,'image/png');
+  });
+}
+function makeCanvas(width,height){
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+}
+function clamp(value,min=0,max=255){
+  return Math.max(min,Math.min(max,value));
+}
+/* Resize original image for processing */
+async function prepareSource(blob){
   const img = await loadImage(blob);
-
   const scale = Math.min(
-    2,
-    3000 / Math.max(img.width,img.height)
+    1,
+    1800/Math.max(img.width,img.height)
   );
-
   const width = Math.max(1,Math.round(img.width*scale));
   const height = Math.max(1,Math.round(img.height*scale));
-
-  const source = document.createElement('canvas');
-  source.width = width;
-  source.height = height;
-
-  const sourceCtx = source.getContext('2d',{willReadFrequently:true});
-
-  sourceCtx.drawImage(img,0,0,width,height);
-
-  const imageData = sourceCtx.getImageData(0,0,width,height);
-  const pixels = imageData.data;
-
-  const greenCanvas = document.createElement('canvas');
-  const contrastCanvas = document.createElement('canvas');
-  const grayCanvas = document.createElement('canvas');
-
-  [greenCanvas,contrastCanvas,grayCanvas].forEach(canvas=>{
-    canvas.width = width;
-    canvas.height = height;
+  const canvas = makeCanvas(width,height);
+  const ctx = canvas.getContext('2d',{
+    willReadFrequently:true
   });
-
-  const greenCtx = greenCanvas.getContext('2d');
-  const contrastCtx = contrastCanvas.getContext('2d');
-  const grayCtx = grayCanvas.getContext('2d');
-
-  const greenData = greenCtx.createImageData(width,height);
-  const contrastData = contrastCtx.createImageData(width,height);
-  const grayData = grayCtx.createImageData(width,height);
-
-  for(let i=0;i<pixels.length;i+=4){
-
-    const r = pixels[i];
-    const g = pixels[i+1];
-    const b = pixels[i+2];
-
-    /* Green pixel detection */
-
-    const strongestOther = Math.max(r,b);
-    const greenDifference = g-strongestOther;
-
-    const isGreen =
-      g>45 &&
-      greenDifference>20 &&
-      g>r*1.12 &&
-      g>b*1.08;
-
-    /* Green extraction */
-
-    const greenValue = isGreen
-      ? 255
-      : 0;
-
-    greenData.data[i] = greenValue;
-    greenData.data[i+1] = greenValue;
-    greenData.data[i+2] = greenValue;
-    greenData.data[i+3] = 255;
-
-    /* Enhanced green channel */
-
-    let enhanced = Math.max(0,Math.min(255,(g-35)*1.8));
-
-    contrastData.data[i] = enhanced;
-    contrastData.data[i+1] = enhanced;
-    contrastData.data[i+2] = enhanced;
-    contrastData.data[i+3] = 255;
-
-    /* Original grayscale fallback */
-
-    const gray = Math.round(
-      r*0.299 + g*0.587 + b*0.114
-    );
-
-    grayData.data[i] = gray;
-    grayData.data[i+1] = gray;
-    grayData.data[i+2] = gray;
-    grayData.data[i+3] = 255;
-  }
-
-  greenCtx.putImageData(greenData,0,0);
-  contrastCtx.putImageData(contrastData,0,0);
-  grayCtx.putImageData(grayData,0,0);
-
-  /* Convert canvases into images */
-
-  function canvasBlob(canvas){
-    return new Promise(resolve=>{
-      canvas.toBlob(resolve,'image/png');
-    });
-  }
-
-  const variants = [
-    await canvasBlob(greenCanvas),
-    await canvasBlob(contrastCanvas),
-    await canvasBlob(grayCanvas)
-  ];
-
-  return variants.filter(Boolean);
+  ctx.drawImage(img,0,0,width,height);
+  return canvas;
 }
-
-/* Extract likely odometer numbers */
-
+/* Generate multiple full-image contrast versions */
+function makeSearchVariants(source){
+  const width = source.width;
+  const height = source.height;
+  const ctx = source.getContext('2d',{
+    willReadFrequently:true
+  });
+  const pixels=ctx.getImageData(0,0,width,height).data;
+  const gray = new Uint8Array(width*height);
+  const red = new Uint8Array(width*height);
+  const green = new Uint8Array(width*height);
+  const blue = new Uint8Array(width*height);
+  const saturation = new Uint8Array(width*height);
+  for(let i=0,p=0;i<pixels.length;i+=4,p++){
+    const r=pixels[i];
+    const g=pixels[i+1];
+    const b=pixels[i+2];
+    gray[p]=Math.round(r*.299+g*.587+b*.114);
+    red[p]=r;
+    green[p]=g;
+    blue[p]=b;
+    saturation[p]=Math.max(r,g,b)-Math.min(r,g,b);
+  }
+  function percentile(array,fraction){
+    const sampleStep=Math.max(
+      1,
+      Math.floor(array.length/50000)
+    );
+    const sample=[];
+    for(let i=0;i<array.length;i+=sampleStep){
+      sample.push(array[i]);
+    }
+    sample.sort((a,b)=>a-b);
+    return sample[
+      Math.floor((sample.length-1)*fraction)
+    ]||0;
+  }
+  const low=percentile(gray,.08);
+  const high=percentile(gray,.95);
+  const range=Math.max(1,high-low);
+  function createChannelVariant(channel,mode){
+    const canvas=makeCanvas(width,height);
+    const ctx=canvas.getContext('2d');
+    const image=ctx.createImageData(width,height);
+    for(let p=0;p<channel.length;p++){
+      let value=channel[p];
+      if(mode==='contrast'){
+        value=clamp((value-low)*255/range);
+      }
+      if(mode==='binary'){
+        value=value>=(low+high)/2?255:0;
+      }
+      if(mode==='invert'){
+        value=255-value;
+      }
+      const i=p*4;
+      image.data[i]=value;
+      image.data[i+1]=value;
+      image.data[i+2]=value;
+      image.data[i+3]=255;
+    }
+    ctx.putImageData(image,0,0);
+    return canvas;
+  }
+  return [
+    createChannelVariant(gray,'contrast'),
+    createChannelVariant(gray,'binary'),
+    createChannelVariant(green,'contrast'),
+    createChannelVariant(red,'contrast'),
+    createChannelVariant(blue,'contrast'),
+    createChannelVariant(saturation,'contrast')
+  ];
+}
+/* Extract possible odometer numbers */
 function extractOdometerNumbers(text){
-
-  const lines = String(text||'').split(/\n/);
-  const numbers = [];
-
-  for(const line of lines){
-
-    const matches = line.match(/\d[\d, ]*\d|\d+/g)||[];
-
-    for(const match of matches){
-
-      const digits = match.replace(/[,\s]/g,'');
-
-      if(!/^\d+$/.test(digits))continue;
-
-      const value = Number(digits);
-
-      if(
-        digits.length>=4 &&
-        digits.length<=8 &&
-        Number.isSafeInteger(value)
-      ){
+  const cleaned=String(text||'')
+    .replace(/[Oo]/g,'0')
+    .replace(/[Il|]/g,'1');
+  const matches=cleaned.match(/\d[\d,.\s]*\d|\d+/g)||[];
+  const numbers=[];
+  for(const match of matches){
+    const digits=match.replace(/\D/g,'');
+    if(digits.length>=4 && digits.length<=8){
+      const value=Number(digits);
+      if(Number.isSafeInteger(value)){
         numbers.push(value);
       }
     }
   }
-
   return numbers;
 }
-
-/* Run OCR on each enhanced image */
-
-async function scanOdometerImage(image,index,total){
-
-  const result = await Tesseract.recognize(
-    image,
+/* Preliminary OCR: search the complete photo */
+async function preliminaryScan(canvas,index,total){
+  const blob=await canvasBlob(canvas);
+  if(!blob)return null;
+  const result=await Tesseract.recognize(
+    blob,
     'eng',
     {
       logger:m=>{
         if(m.status==='recognizing text'){
-          $('ocrStatus').textContent =
-            `Scanning display ${index}/${total}... ${Math.round((m.progress||0)*100)}%`;
+          $('ocrStatus').textContent=
+            `Searching photo ${index}/${total} · ${Math.round((m.progress||0)*100)}%`;
         }
       },
-      tessedit_char_whitelist:'0123456789, ',
+      tessedit_char_whitelist:'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz,.',
       tessedit_pageseg_mode:'11'
     }
   );
-
   return {
-    numbers:extractOdometerNumbers(result.data.text),
-    confidence:Number(result.data.confidence)||0
+    text:result.data.text||'',
+    confidence:Number(result.data.confidence)||0,
+    words:result.data.words||[],
+    numbers:extractOdometerNumbers(result.data.text)
   };
 }
-
-/* Main OCR function */
-
+/* Find OCR word boxes that may contain odometer digits */
+function findCandidateRegions(results,width,height){
+  const boxes=[];
+  results.forEach(result=>{
+    if(!result)return;
+    result.words.forEach(word=>{
+      const text=String(word.text||'').trim();
+      if(!/\d/.test(text))return;
+      const digits=text.replace(/\D/g,'');
+      if(digits.length<1 || digits.length>8)return;
+      const b=word.bbox;
+      if(!b)return;
+      if(b.x1<=b.x0 || b.y1<=b.y0)return;
+      boxes.push({
+        x0:b.x0,
+        y0:b.y0,
+        x1:b.x1,
+        y1:b.y1,
+        confidence:Number(word.confidence)||0,
+        text
+      });
+    });
+  });
+  if(!boxes.length)return [];
+  boxes.sort((a,b)=>
+    (a.y0+a.y1)-(b.y0+b.y1)
+  );
+  const groups=[];
+  boxes.forEach(box=>{
+    const center=(box.y0+box.y1)/2;
+    let group=groups.find(g=>
+      Math.abs(g.center-center)<
+      Math.max(18,(box.y1-box.y0)*1.2)
+    );
+    if(!group){
+      group={
+        center,
+        boxes:[]
+      };
+      groups.push(group);
+    }
+    group.boxes.push(box);
+    group.center=group.boxes.reduce(
+      (sum,b)=>sum+(b.y0+b.y1)/2,0
+    )/group.boxes.length;
+  });
+  const candidates=groups.map(group=>{
+    const items=group.boxes;
+    const x0=Math.min(...items.map(b=>b.x0));
+    const y0=Math.min(...items.map(b=>b.y0));
+    const x1=Math.max(...items.map(b=>b.x1));
+    const y1=Math.max(...items.map(b=>b.y1));
+    const digits=items.map(b=>
+      b.text.replace(/\D/g,'')
+    ).join('');
+    const confidence=items.reduce(
+      (sum,b)=>sum+b.confidence,0
+    )/items.length;
+    return {
+      x0,y0,x1,y1,
+      digits,
+      confidence,
+      count:items.length
+    };
+  });
+  candidates.sort((a,b)=>{
+    const scoreA=
+      Math.min(a.digits.length,7)*2+
+      a.confidence/20;
+    const scoreB=
+      Math.min(b.digits.length,7)*2+
+      b.confidence/20;
+    return scoreB-scoreA;
+  });
+  return candidates.slice(0,8).map(candidate=>{
+    const padX=Math.max(25,(candidate.x1-candidate.x0)*.3);
+    const padY=Math.max(20,(candidate.y1-candidate.y0)*.7);
+    return {
+      x0:clamp(candidate.x0-padX,0,width),
+      y0:clamp(candidate.y0-padY,0,height),
+      x1:clamp(candidate.x1+padX,0,width),
+      y1:clamp(candidate.y1+padY,0,height),
+      confidence:candidate.confidence,
+      digits:candidate.digits
+    };
+  });
+}
+/* Create an enlarged crop */
+function cropRegion(source,region){
+  const x=Math.max(0,Math.floor(region.x0));
+  const y=Math.max(0,Math.floor(region.y0));
+  const w=Math.max(1,Math.ceil(region.x1)-x);
+  const h=Math.max(1,Math.ceil(region.y1)-y);
+  const crop=makeCanvas(w,h);
+  crop.getContext('2d').drawImage(
+    source,
+    x,y,w,h,
+    0,0,w,h
+  );
+  return crop;
+}
+/* Determine threshold using Otsu's method */
+function otsuThreshold(values){
+  const histogram=new Array(256).fill(0);
+  values.forEach(v=>{
+    histogram[Math.round(clamp(v))]++;
+  });
+  const total=values.length;
+  let sum=0;
+  for(let i=0;i<256;i++){
+    sum+=i*histogram[i];
+  }
+  let sumBackground=0;
+  let weightBackground=0;
+  let bestVariance=-1;
+  let threshold=128;
+  for(let i=0;i<256;i++){
+    weightBackground+=histogram[i];
+    if(!weightBackground)continue;
+    const weightForeground=total-weightBackground;
+    if(!weightForeground)break;
+    sumBackground+=i*histogram[i];
+    const meanBackground=sumBackground/weightBackground;
+    const meanForeground=(sum-sumBackground)/weightForeground;
+    const variance=
+      weightBackground*
+      weightForeground*
+      Math.pow(meanBackground-meanForeground,2);
+    if(variance>bestVariance){
+      bestVariance=variance;
+      threshold=i;
+    }
+  }
+  return threshold;
+}
+/* Detect likely digit and background colors */
+function analyzeDisplayColors(crop){
+  const width=crop.width;
+  const height=crop.height;
+  const ctx=crop.getContext('2d',{
+    willReadFrequently:true
+  });
+  const image=ctx.getImageData(0,0,width,height);
+  const pixels=image.data;
+  const samples=[];
+  const borderSamples=[];
+  for(let y=0;y<height;y+=2){
+    for(let x=0;x<width;x+=2){
+      const i=(y*width+x)*4;
+      const r=pixels[i];
+      const g=pixels[i+1];
+      const b=pixels[i+2];
+      const gray=.299*r+.587*g+.114*b;
+      samples.push({
+        r,g,b,gray,
+        saturation:Math.max(r,g,b)-Math.min(r,g,b)
+      });
+      if(
+        x<width*.12 ||
+        x>width*.88 ||
+        y<height*.15 ||
+        y>height*.85
+      ){
+        borderSamples.push({r,g,b,gray});
+      }
+    }
+  }
+  if(!samples.length)return null;
+  const border=borderSamples.length
+    ? borderSamples
+    : samples;
+  function median(values){
+    const sorted=values.slice().sort((a,b)=>a-b);
+    return sorted[Math.floor(sorted.length/2)]||0;
+  }
+  const background={
+    r:median(border.map(p=>p.r)),
+    g:median(border.map(p=>p.g)),
+    b:median(border.map(p=>p.b))
+  };
+  const distances=samples.map(p=>{
+    const dr=p.r-background.r;
+    const dg=p.g-background.g;
+    const db=p.b-background.b;
+    return Math.sqrt(
+      dr*dr+dg*dg+db*db
+    );
+  });
+  const colorThreshold=Math.max(
+    18,
+    median(distances)*1.7
+  );
+  const foreground=samples.filter((p,i)=>
+    distances[i]>colorThreshold
+  );
+  const digitColor=foreground.length
+    ? {
+        r:median(foreground.map(p=>p.r)),
+        g:median(foreground.map(p=>p.g)),
+        b:median(foreground.map(p=>p.b))
+      }
+    : background;
+  return {
+    background,
+    digitColor,
+    colorThreshold
+  };
+}
+/* Create multiple final OCR versions */
+function makeFinalVariants(crop){
+  const width=crop.width;
+  const height=crop.height;
+  const ctx=crop.getContext('2d',{
+    willReadFrequently:true
+  });
+  const pixels=ctx.getImageData(0,0,width,height).data;
+  const gray=[];
+  const distance=[];
+  const colors=analyzeDisplayColors(crop);
+  if(!colors)return [];
+  for(let i=0;i<pixels.length;i+=4){
+    const r=pixels[i];
+    const g=pixels[i+1];
+    const b=pixels[i+2];
+    gray.push(.299*r+.587*g+.114*b);
+    const dr=r-colors.background.r;
+    const dg=g-colors.background.g;
+    const db=pixels[i+2]-colors.background.b;
+    distance.push(
+      Math.sqrt(dr*dr+dg*dg+db*db)
+    );
+  }
+  const threshold=otsuThreshold(gray);
+  const distanceThreshold=Math.max(
+    18,
+    otsuThreshold(distance)
+  );
+  const variants=[];
+  function createVariant(mode){
+    const scale=Math.min(
+      4,
+      2600/Math.max(width,height)
+    );
+    const outWidth=Math.max(1,Math.round(width*scale));
+    const outHeight=Math.max(1,Math.round(height*scale));
+    const canvas=makeCanvas(outWidth,outHeight);
+    const out=canvas.getContext('2d');
+    const processed=makeCanvas(width,height);
+    const pctx=processed.getContext('2d');
+    const pdata=pctx.createImageData(width,height);
+    for(let p=0;p<gray.length;p++){
+      let value=0;
+      if(mode==='gray'){
+        value=gray[p];
+      }
+      if(mode==='gray-light'){
+        value=gray[p]>=threshold?255:0;
+      }
+      if(mode==='gray-dark'){
+        value=gray[p]<threshold?255:0;
+      }
+      if(mode==='color'){
+        value=distance[p]>=distanceThreshold?255:0;
+      }
+      if(mode==='color-invert'){
+        value=distance[p]<distanceThreshold?255:0;
+      }
+      const i=p*4;
+      pdata.data[i]=value;
+      pdata.data[i+1]=value;
+      pdata.data[i+2]=value;
+      pdata.data[i+3]=255;
+    }
+    pctx.putImageData(pdata,0,0);
+    out.imageSmoothingEnabled=true;
+    out.imageSmoothingQuality='high';
+    out.drawImage(
+      processed,
+      0,0,width,height,
+      0,0,outWidth,outHeight
+    );
+    return canvas;
+  }
+  ['gray','gray-light','gray-dark','color','color-invert']
+    .forEach(mode=>variants.push(createVariant(mode)));
+  return variants;
+}
+/* Show detected ROI */
+function showROIPreview(crop){
+  if(roiPreviewURL){
+    URL.revokeObjectURL(roiPreviewURL);
+  }
+  crop.toBlob(blob=>{
+    if(!blob)return;
+    roiPreviewURL=URL.createObjectURL(blob);
+    $('roiPreview').src=roiPreviewURL;
+    $('roiPreview').classList.remove('hidden');
+    $('roiLabel').classList.remove('hidden');
+  },'image/jpeg',.9);
+}
+/* OCR scan of a cropped region */
+async function scanFinalVariant(canvas,index,total){
+  const blob=await canvasBlob(canvas);
+  if(!blob)return null;
+  const result=await Tesseract.recognize(
+    blob,
+    'eng',
+    {
+      logger:m=>{
+        if(m.status==='recognizing text'){
+          $('ocrStatus').textContent=
+            `Reading detected display ${index}/${total} · ${Math.round((m.progress||0)*100)}%`;
+        }
+      },
+      tessedit_char_whitelist:'0123456789',
+      tessedit_pageseg_mode:'7'
+    }
+  );
+  return {
+    numbers:extractOdometerNumbers(result.data.text),
+    confidence:Number(result.data.confidence)||0,
+    text:result.data.text||''
+  };
+}
+/* Rank readings from all scans */
+function rankReadings(results){
+  const scores=new Map();
+  results.forEach(result=>{
+    if(!result)return;
+    result.numbers.forEach(number=>{
+      const digits=String(number).length;
+      let score=1;
+      if(digits>=5 && digits<=7){
+        score+=2;
+      }
+      score+=result.confidence/100;
+      scores.set(
+        number,
+        (scores.get(number)||0)+score
+      );
+    });
+  });
+  return [...scores.entries()]
+    .sort((a,b)=>b[1]-a[1]);
+}
+/* Main multi-stage OCR */
 async function runOCR(){
-
   if(!pendingPhoto || ocrBusy)return;
-
   if(!window.Tesseract){
-    $('ocrStatus').textContent =
+    $('ocrStatus').textContent=
       'OCR library unavailable. Check your internet connection.';
     return;
   }
-
-  ocrBusy = true;
-  $('readBtn').disabled = true;
-  $('saveBtn').disabled = true;
-
+  ocrBusy=true;
+  $('readBtn').disabled=true;
+  $('saveBtn').disabled=true;
+  $('roiLabel').classList.add('hidden');
+  $('roiPreview').classList.add('hidden');
   try{
-
-    $('ocrStatus').textContent =
-      'Enhancing green odometer display...';
-
-    const variants = await makeOcrVariants(pendingPhoto);
-
-    if(!variants.length){
-      throw new Error('Could not prepare OCR images');
-    }
-
-    const results = [];
-
-    for(let i=0;i<variants.length;i++){
-
-      const result = await scanOdometerImage(
-        variants[i],
+    /* STAGE 1 */
+    $('ocrStatus').textContent=
+      'Stage 1/5 · Preparing original photo...';
+    const source=await prepareSource(pendingPhoto);
+    /* STAGE 2 */
+    $('ocrStatus').textContent=
+      'Stage 2/5 · Searching for numbers and high-contrast areas...';
+    const searchVariants=makeSearchVariants(source);
+    const preliminary=[];
+    for(let i=0;i<searchVariants.length;i++){
+      const result=await preliminaryScan(
+        searchVariants[i],
         i+1,
-        variants.length
+        searchVariants.length
       );
-
-      results.push(result);
+      preliminary.push(result);
     }
-
-    /* Count agreement between scans */
-
-    const scores = new Map();
-
-    results.forEach((result,index)=>{
-
-      result.numbers.forEach(number=>{
-
-        const digits = String(number).length;
-
-        let score = 1;
-
-        /* Favor typical vehicle odometer lengths */
-
-        if(digits>=5 && digits<=7){
-          score += 2;
-        }
-
-        /* Favor higher confidence scans */
-
-        score += result.confidence/100;
-
-        /* Favor green extraction and green channel */
-
-        if(index===0)score+=0.5;
-        if(index===1)score+=0.3;
-
-        scores.set(
-          number,
-          (scores.get(number)||0)+score
-        );
-      });
-    });
-
-    if(scores.size){
-
-      const ranked = [...scores.entries()]
-        .sort((a,b)=>b[1]-a[1]);
-
-      const best = ranked[0][0];
-
-      const agreement = results.filter(r=>
-        r.numbers.includes(best)
-      ).length;
-
-      $('odo').value = best;
-
-      if(agreement>=2){
-
-        $('ocrStatus').textContent =
-          `Detected ${fmt(best)} miles. Multiple scans agree. Please verify.`;
-
-      }else{
-
-        $('ocrStatus').textContent =
-          `Possible reading: ${fmt(best)} miles. Scans disagree, so verify carefully.`;
-
+    /* STAGE 3 */
+    $('ocrStatus').textContent=
+      'Stage 3/5 · Locating likely odometer display...';
+    let candidates=findCandidateRegions(
+      preliminary,
+      source.width,
+      source.height
+    );
+    if(!candidates.length){
+      candidates=[{
+        x0:0,
+        y0:0,
+        x1:source.width,
+        y1:source.height,
+        confidence:0,
+        digits:''
+      }];
+    }
+    candidates=candidates.slice(0,4);
+    const allFinalResults=[];
+    let bestROI=null;
+    /* STAGE 4 and STAGE 5 */
+    for(let i=0;i<candidates.length;i++){
+      $('ocrStatus').textContent=
+        `Stage 4/5 · Analyzing display colors · Region ${i+1}/${candidates.length}...`;
+      const crop=cropRegion(source,candidates[i]);
+      if(!bestROI || candidates[i].confidence>bestROI.confidence){
+        bestROI={
+          crop,
+          confidence:candidates[i].confidence
+        };
       }
-
-    }else{
-
-      $('ocrStatus').textContent =
-        'No clear odometer reading found. Enter the number manually.';
-
+      const variants=makeFinalVariants(crop);
+      for(let j=0;j<variants.length;j++){
+        const result=await scanFinalVariant(
+          variants[j],
+          j+1,
+          variants.length
+        );
+        if(result){
+          allFinalResults.push(result);
+        }
+      }
     }
-
+    if(bestROI){
+      showROIPreview(bestROI.crop);
+    }
+    const combined=allFinalResults.slice();
+    preliminary.forEach(result=>{
+      if(result && result.numbers.length){
+        combined.push(result);
+      }
+    });
+    const ranked=rankReadings(combined);
+    if(!ranked.length){
+      $('ocrStatus').textContent=
+        'No reliable number found. Please enter the odometer reading manually.';
+      return;
+    }
+    const best=ranked[0][0];
+    const second=ranked.length>1?ranked[1][0]:null;
+    const agreement=combined.filter(result=>
+      result.numbers.includes(best)
+    ).length;
+    $('odo').value=best;
+    if(agreement>=3 && (!second || ranked[0][1]>ranked[1][1]*1.35)){
+      $('ocrStatus').textContent=
+        `Likely reading: ${fmt(best)} miles. Multiple scans agree. Verify against the photo.`;
+    }else if(agreement>=2){
+      $('ocrStatus').textContent=
+        `Possible reading: ${fmt(best)} miles. Some scans agree; please verify carefully.`;
+    }else{
+      $('ocrStatus').textContent=
+        `Low-confidence reading: ${fmt(best)} miles. Please check every digit manually.`;
+    }
   }catch(error){
-
     console.error(error);
-
-    $('ocrStatus').textContent =
-      'OCR failed. Please enter the reading manually.';
-
+    $('ocrStatus').textContent=
+      'OCR processing failed. Please enter the reading manually.';
   }finally{
-
-    ocrBusy = false;
-
-    $('readBtn').disabled = false;
-
-    $('saveBtn').disabled = false;
-
+    ocrBusy=false;
+    $('readBtn').disabled=false;
+    $('saveBtn').disabled=false;
   }
-
 }
-
-$('readBtn').onclick = runOCR;
-
+$('readBtn').onclick=runOCR;
 $('retakeBtn').onclick = ()=>{
   $('camera').value = '';
   $('camera').click();
 };
-
 function closeCapture(){
-
   $('modal').classList.add('hidden');
-  pendingPhoto = null;
-  pendingType = null;
-
+  pendingPhoto=null;
+  pendingType=null;
   if(previewURL){
     URL.revokeObjectURL(previewURL);
-    previewURL = null;
+    previewURL=null;
   }
-
-  $('preview').src = '';
+  if(roiPreviewURL){
+    URL.revokeObjectURL(roiPreviewURL);
+    roiPreviewURL=null;
+  }
+  $('preview').src='';
   $('preview').classList.add('hidden');
+  $('roiPreview').src='';
+  $('roiPreview').classList.add('hidden');
+  $('roiLabel').classList.add('hidden');
 }
-
 $('cancelBtn').onclick = closeCapture;
-
 /* SAVE SHIFT */
-
 $('saveBtn').onclick = async()=>{
-
   if(ocrBusy){
     alert('Please wait for OCR to finish.');
     return;
   }
-
   const val = Number($('odo').value);
-
   if(!pendingPhoto){
     alert('Please take an odometer photo first.');
     return;
   }
-
   if(!Number.isFinite(val)||val<0){
     alert('Enter a valid odometer reading.');
     return;
   }
-
   const now = Date.now();
-
   try{
-
     if(pendingType==='start'){
-
       if(active){
         alert('A shift is already active.');
         return;
       }
-
       await putRecord({
         id:crypto.randomUUID(),
         status:'active',
@@ -1561,58 +1650,40 @@ $('saveBtn').onclick = async()=>{
         startOdo:val,
         startPhoto:pendingPhoto
       });
-
     }else{
-
       if(!active){
         alert('There is no active shift.');
         return;
       }
-
       if(val<Number(active.startOdo)){
         alert('Ending odometer cannot be lower than starting odometer.');
         return;
       }
-
       active.status = 'complete';
       active.endTime = now;
       active.endOdo = val;
       active.endPhoto = pendingPhoto;
-
       await putRecord(active);
     }
-
     closeCapture();
     await refresh();
-
   }catch(error){
     console.error(error);
     alert('Could not save the shift.');
   }
 };
-
 /* START APPLICATION */
-
 (async()=>{
-
   try{
-
     db = await openDB();
-
     setDefaultExportDates();
-
     await refresh();
-
   }catch(error){
-
     console.error(error);
-
     alert(
       'Storage could not be started. Try opening this app in Safari.'
     );
-
   }
-
 })();
 </script>
 </body>
